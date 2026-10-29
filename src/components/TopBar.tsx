@@ -24,7 +24,7 @@ export default function TopBar({ state, theme, onToggleTheme, onExport }: Props)
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      window.prompt('Copy the link below:', url);
+      window.prompt(t('topbar.copyPrompt'), url);
     }
   };
 

@@ -30,6 +30,25 @@ Mermaid renders diagrams that are *technically* correct but *visually* mediocre.
 - **Share via URL** — the whole diagram is compressed into the hash; no server, no database, no account
 - **Fully static** — deploys to GitHub Pages in one click from a CI workflow
 
+## 📸 Preset Gallery
+
+All screenshots below are the **same diagram** (the app's own architecture, the default sample) rendered under each preset — the only thing that changed is one click on a preset card.
+
+| | |
+|---|---|
+| **Modern** *(default)* — ELK orthogonal + Notion/Linear card style | **GitHub** — Primer greyscale, pixel-faithful to GitHub |
+| ![Modern](screenshots/preset-modern.png) | ![GitHub](screenshots/preset-github.png) |
+| **Classic** — native Mermaid default, unmodified | **Dark** — VS Code Dark+ greyscale |
+| ![Classic](screenshots/preset-classic.png) | ![Dark](screenshots/preset-dark.png) |
+| **Sketch** — real rough.js hand-drawn strokes | **Anime** — sakura pink + rounded fonts |
+| ![Sketch](screenshots/preset-sketch.png) | ![Anime](screenshots/preset-anime.png) |
+| **Cyberpunk** — neon cyan/magenta glow on deep space | **Tokyo Night** — deep indigo night theme |
+| ![Cyberpunk](screenshots/preset-cyberpunk.png) | ![Tokyo Night](screenshots/preset-tokyo-night.png) |
+| **Catppuccin** — Mocha pastel dark theme | **Nord** — Nordic minimal, frost blue accents |
+| ![Catppuccin](screenshots/preset-catppuccin.png) | ![Nord](screenshots/preset-nord.png) |
+| **Dracula** — classic purple dark theme | **Solarized Light** — classic light eye-friendly palette |
+| ![Dracula](screenshots/preset-dracula.png) | ![Solarized Light](screenshots/preset-solarized-light.png) |
+
 ## ✨ Features
 
 | | Feature | Notes |

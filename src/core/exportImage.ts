@@ -44,16 +44,22 @@ export async function exportRaster(
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     const mime = opts.format === 'jpg' ? 'image/jpeg' : 'image/png';
     const filename = ensureExt(opts.filename ?? 'mermaid', opts.format);
-    canvas.toBlob((b) => {
-      if (b) downloadBlob(b, filename);
-    }, mime, 0.95);
+    // toBlob 必须包成 Promise 并检查 null：null 意味着画布被污染或尺寸超限，
+    // 静默忽略会让用户点导出毫无反应（历史上 foreignObject 污染就是这副表现）
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, mime, 0.95)
+    );
+    if (!blob) {
+      throw new Error('导出失败：画布不可读（可能被跨域内容污染），请重试或改用 SVG 格式');
+    }
+    downloadBlob(blob, filename);
   } finally {
     URL.revokeObjectURL(url);
   }
 }
 
 function viewBoxSize(svg: string): { width: number; height: number } | null {
-  const m = /viewBox\s*=\s*"([\d\.\-\s]+)"/.exec(svg);
+  const m = /viewBox\s*=\s*"([\d.\-\s]+)"/.exec(svg);
   if (!m) return null;
   const parts = m[1].trim().split(/\s+/).map(Number);
   if (parts.length !== 4) return null;
@@ -308,7 +314,7 @@ function isDarkSvg(svg: string): boolean {
 
 /** #rgb / #rrggbb / rgb(...) → 相对亮度（0-1）；无法解析返回 null */
 function relativeLuminance(color: string): number | null {
-  let r = 0, g = 0, b = 0;
+  let r: number, g: number, b: number;
   const hex = color.replace(/^#/, '');
   if (hex.length === 3) {
     r = parseInt(hex[0] + hex[0], 16);
@@ -359,8 +365,8 @@ function liveLabelStyles(liveSvg: Element | null): LiveLabelStyle[] {
 }
 
 function intrinsicSize(svg: string): { width: number; height: number } {
-  const w = /width\s*=\s*"([\d\.]+)/.exec(svg)?.[1];
-  const h = /height\s*=\s*"([\d\.]+)/.exec(svg)?.[1];
+  const w = /width\s*=\s*"([\d.]+)/.exec(svg)?.[1];
+  const h = /height\s*=\s*"([\d.]+)/.exec(svg)?.[1];
   return { width: w ? parseFloat(w) : 800, height: h ? parseFloat(h) : 600 };
 }
 
@@ -368,7 +374,7 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = (e) => reject(e);
+    img.onerror = () => reject(new Error('SVG 加载失败：序列化后的图不合法，请改用 SVG 格式导出'));
     img.src = url;
   });
 }

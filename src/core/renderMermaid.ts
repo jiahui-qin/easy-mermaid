@@ -104,10 +104,13 @@ function polishSvg(svg: string, cfg: UiConfig): string {
  * 把源码首行的图类型 + 方向声明改写成 cfg.direction 指定的方向。
  * 匹配 `graph TB` / `flowchart LR` 等；若首行不含方向则补上。
  */
-function applyDirection(code: string, dir: string): string {
-  const re = /^(\s*(?:graph|flowchart)\s+)(TB|LR|BT|RL|td|tb|lr|bt|rl)?/i;
+export function applyDirection(code: string, dir: string): string {
+  // 方向只在首行内匹配（[^\S\n] 吃同行空白但不跨行）：
+  // `graph\n  A --> B` 这种没写方向的源码，如果允许 \s+ 跨行，
+  // 补方向时会把 dir 插到第二行行首，直接破坏源码
+  const re = /^(graph|flowchart)([^\S\n]+(TB|LR|BT|RL|td|tb|lr|bt|rl))?/i;
   const m = re.exec(code);
   if (!m) return code;
-  const prefix = m[1];
-  return code.slice(0, m.index) + prefix + dir + code.slice(m.index + m[0].length);
+  // 只保留图类型关键字，方向统一重写成 cfg.direction
+  return code.slice(0, m.index) + m[1] + ' ' + dir + code.slice(m.index + m[0].length);
 }

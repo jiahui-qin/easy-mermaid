@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { ExportFormat } from '../core/exportImage';
 import { exportRaster, exportSvg } from '../core/exportImage';
 import { useI18n } from '../i18n';
@@ -19,7 +19,13 @@ export default function ExportDialog({ svg, defaultFilename, themeColor, onClose
   const [err, setErr] = useState<string | null>(null);
   const { t } = useI18n();
 
-  useEffect(() => setFilename(defaultFilename), [defaultFilename]);
+  // defaultFilename 变化时同步文件名：render 期间调 setState 是官方文档推荐的
+  // "derive state during render" 模式，比 effect 里 setState 少一次级联渲染
+  const [lastDefault, setLastDefault] = useState(defaultFilename);
+  if (defaultFilename !== lastDefault) {
+    setLastDefault(defaultFilename);
+    setFilename(defaultFilename);
+  }
 
   const doExport = async () => {
     if (!svg) return;

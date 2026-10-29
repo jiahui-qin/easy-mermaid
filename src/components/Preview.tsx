@@ -15,9 +15,12 @@ export default function Preview({ code, cfg, onRenderDone, onZoom }: Props) {
   const [result, setResult] = useState<RenderResult | null>(null);
   const [loading, setLoading] = useState(false);
   const { t } = useI18n();
-  // 用 ref 存最新回调，避免回调引用变化导致 effect 重建定时器
+  // 用 ref 存最新回调，避免回调引用变化导致 effect 重建定时器；
+  // ref 赋值放在 effect 里（render 期间写 ref 会违反 react-hooks/refs）
   const cbRef = useRef(onRenderDone);
-  cbRef.current = onRenderDone;
+  useEffect(() => {
+    cbRef.current = onRenderDone;
+  }, [onRenderDone]);
 
   useEffect(() => {
     let cancelled = false;

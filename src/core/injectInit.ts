@@ -20,6 +20,9 @@ function sanitizeFontStack(stack: string): string {
   return entries.length > 0 ? entries.join(', ') : FALLBACK_STACK;
 }
 
+/** 导出仅为单测使用（见 src/core/__tests__/injectInit.test.ts） */
+export const _testables = { sanitizeFontStack };
+
 /**
  * 把用户配置合并成 mermaid 的 init 配置对象。
  * 当 mermaidTheme === 'default' 时，直接用 mermaid 内置 default 主题，

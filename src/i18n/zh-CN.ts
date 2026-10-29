@@ -24,6 +24,7 @@ export const zhCN: TranslationTree = {
     themeDark: '🌙 暗色',
     themeLight: '☀️ 浅色',
     export: '导出',
+    copyPrompt: '复制以下链接：',
   },
 
   editor: {

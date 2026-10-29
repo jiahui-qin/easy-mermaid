@@ -46,9 +46,9 @@ const mermaidLang = StreamLanguage.define({
     if (stream.match(/\b(graph|flowchart|subgraph|end|class|classDef|style|linkStyle|direction|click|sequenceDiagram|stateDiagram|erDiagram|gantt|pie|journey|mindmap|timeline|sankey-beta|block-beta|packet-beta|architecture-beta|kanban|gitGraph)\b/)) return 'keyword';
     if (stream.match(/-->|--x|--o|-\.->|==>|---|~~~|->|--/)) return 'operator';
     if (stream.match(/\[[^\]\n]*\]/)) return 'typeName';
-    if (stream.match(/\|[^\|\n]*\|/)) return 'labelName';
-    if (stream.match(/\{[^\}\n]*\}/)) return 'atom';
-    if (stream.match(/\([^\)\n]*\)/)) return 'atom';
+    if (stream.match(/\|[^|\n]*\|/)) return 'labelName';
+    if (stream.match(/\{[^}\n]*\}/)) return 'atom';
+    if (stream.match(/\([^)\n]*\)/)) return 'atom';
     if (stream.match(/[A-Za-z_][A-Za-z0-9_:]*/)) return 'variableName';
     if (stream.match(/\d+/)) return 'number';
     stream.next();
@@ -67,9 +67,6 @@ export default function Editor({ value, errorLine, onChange }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
   const { t } = useI18n();
-  // EditorView 只在挂载时创建一次，语言切换后要同步更新无障碍标签
-  const tRef = useRef(t);
-  tRef.current = t;
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -91,7 +88,7 @@ export default function Editor({ value, errorLine, onChange }: Props) {
         }),
         EditorView.lineWrapping,
         EditorView.contentAttributes.of({
-          'aria-label': tRef.current('editor.placeholder'),
+          'aria-label': t('editor.placeholder'),
         }),
       ],
     });
@@ -101,6 +98,9 @@ export default function Editor({ value, errorLine, onChange }: Props) {
       view.destroy();
       viewRef.current = null;
     };
+    // EditorView 只在挂载时创建一次；外部 value/onChange 的后续变化
+    // 由下面的同步 effect 处理，这里刻意不跟随重挂载
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // 外部 value 变化时同步（分享链接 / preset 重置）

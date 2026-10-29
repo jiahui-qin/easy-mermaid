@@ -26,6 +26,7 @@ export const en = {
     themeDark: '🌙 Dark',
     themeLight: '☀️ Light',
     export: 'Export',
+    copyPrompt: 'Copy the link below:',
   },
 
   editor: {

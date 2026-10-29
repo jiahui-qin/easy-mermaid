@@ -30,6 +30,25 @@ Mermaid 画出来的图**技术上正确，视觉上平庸**。GitHub 原生渲�
 - **链接即分享** —— 整张图压缩进 URL hash，无服务端、无数据库、无账号
 - **纯静态部署** —— CI 工作流一键发布到 GitHub Pages
 
+## 📸 预设画廊
+
+以下截图全部是**同一张图**（应用自身的架构图，即默认示例）在各预设下的渲染效果——唯一的区别是点了一下不同的预设卡片。
+
+| | |
+|---|---|
+| **现代**（默认）— ELK 直角折线 + Notion 卡片风 | **GitHub** — Primer 灰阶，复刻 GitHub 观感 |
+| ![现代](screenshots/preset-modern.png) | ![GitHub](screenshots/preset-github.png) |
+| **经典** — Mermaid 原生默认主题 | **暗色** — VS Code Dark+ 灰阶 |
+| ![经典](screenshots/preset-classic.png) | ![暗色](screenshots/preset-dark.png) |
+| **手绘风** — rough.js 真手绘笔触 | **动漫风** — 樱花粉 + 圆体字 |
+| ![手绘风](screenshots/preset-sketch.png) | ![动漫风](screenshots/preset-anime.png) |
+| **赛博朋克** — 深空底霓虹青/洋红辉光 | **Tokyo Night** — 深靛蓝夜色主题 |
+| ![赛博朋克](screenshots/preset-cyberpunk.png) | ![Tokyo Night](screenshots/preset-tokyo-night.png) |
+| **Catppuccin** — Mocha 柔和暗色 | **Nord** — 北欧极简，霜蓝点缀 |
+| ![Catppuccin](screenshots/preset-catppuccin.png) | ![Nord](screenshots/preset-nord.png) |
+| **Dracula** — 经典紫暗色主题 | **Solarized Light** — 经典浅色护眼色板 |
+| ![Dracula](screenshots/preset-dracula.png) | ![Solarized Light](screenshots/preset-solarized-light.png) |
+
 ## ✨ 功能
 
 | | 功能 | 说明 |
