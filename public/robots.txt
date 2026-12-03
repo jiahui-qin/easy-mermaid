@@ -1,0 +1,8 @@
+# Easy Mermaid — https://mermaid.fatezero.tech/
+# 全站公开，允许所有爬虫抓取
+
+User-agent: *
+Allow: /
+
+# sitemap 将在内容页上线后添加：
+# Sitemap: https://mermaid.fatezero.tech/sitemap.xml

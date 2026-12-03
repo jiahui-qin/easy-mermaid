@@ -4,7 +4,7 @@ export type Locale = 'en' | 'zh-CN';
 
 export const LOCALES: Locale[] = ['en', 'zh-CN'];
 
-/** 默认语言：英语（不随浏览器语言自动切换，需用户显式选择） */
+/** 兜底语言：英语（用户未保存过选择、且浏览器语言非中文时使用） */
 export const DEFAULT_LOCALE: Locale = 'en';
 
 export const LOCALE_LABELS: Record<Locale, string> = {

@@ -57,7 +57,14 @@ export interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-/** 读取 localStorage 里已保存的语言；没有则返回默认（英语） */
+/** 按浏览器语言猜测首选语言：任何中文变体（zh / zh-CN / zh-TW…）→ 简体中文，否则英语 */
+function detectBrowserLocale(): Locale {
+  if (typeof navigator === 'undefined') return DEFAULT_LOCALE;
+  const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
+  return langs.some((l) => l?.toLowerCase().startsWith('zh')) ? 'zh-CN' : DEFAULT_LOCALE;
+}
+
+/** 读取 localStorage 里已保存的语言；没有则跟随浏览器语言 */
 export function readStoredLocale(): Locale {
   if (typeof window === 'undefined') return DEFAULT_LOCALE;
   try {
@@ -66,7 +73,7 @@ export function readStoredLocale(): Locale {
   } catch {
     /* localStorage 不可用（隐私模式等），忽略 */
   }
-  return DEFAULT_LOCALE;
+  return detectBrowserLocale();
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {

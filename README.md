@@ -4,9 +4,10 @@
 
 **A browser-based Mermaid beautifier — 12 presets, vector zoom, PNG/JPG/SVG export, shareable links, and zero backend.**
 
-[Live Demo](https://jiahui-qin.github.io/easy-mermaid/) · [Report Issues](https://github.com/jiahui-qin/easy-mermaid/issues) · [中文文档](./README.zh-CN.md)
+[Live Demo](https://mermaid.fatezero.tech) · [Report Issues](https://github.com/jiahui-qin/easy-mermaid/issues) · [中文文档](./README.zh-CN.md)
 
 [![CI](https://github.com/jiahui-qin/easy-mermaid/actions/workflows/deploy.yml/badge.svg)](https://github.com/jiahui-qin/easy-mermaid/actions/workflows/deploy.yml)
+[![Live](https://img.shields.io/badge/live-mermaid.fatezero.tech-f38020?logo=cloudflare)](https://mermaid.fatezero.tech)
 [![Pages](https://img.shields.io/badge/deploy-GitHub%20Pages-3b82f6?logo=github)](https://jiahui-qin.github.io/easy-mermaid/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue?logo=typescript)](https://www.typescriptlang.org/)
@@ -28,7 +29,7 @@ Mermaid renders diagrams that are *technically* correct but *visually* mediocre.
 - **Vector zoom that stays sharp** — zoom changes the SVG element's own size, so text renders crisply at 800%
 - **Export without surprises** — PNG / JPG / SVG, multi-line labels split by *visual* line, no canvas tainting
 - **Share via URL** — the whole diagram is compressed into the hash; no server, no database, no account
-- **Fully static** — deploys to GitHub Pages in one click from a CI workflow
+- **Fully static** — zero backend; runs on Cloudflare Pages, GitHub Pages, or any static host
 
 ## 📸 Preset Gallery
 
@@ -328,7 +329,12 @@ Implemented with CodeMirror's `StateField` + `StateEffect` + `Decoration.line`. 
 
 ## 🚢 Deployment
 
-The repository ships a GitHub Actions workflow at `.github/workflows/deploy.yml`:
+The live site runs on **Cloudflare Pages** at [mermaid.fatezero.tech](https://mermaid.fatezero.tech). On Cloudflare Pages, build with the default settings — `BASE_PATH` defaults to `/`, so a root-domain or `*.pages.dev` deploy works out of the box:
+
+- **Build command**: `npm run build`
+- **Build output directory**: `dist`
+
+The repository also ships a GitHub Actions workflow at `.github/workflows/deploy.yml`:
 
 - **CI job** — `npm ci` → `tsc -b` → `vite build` on every push and pull request
 - **Pages job** — uploads `dist/` as a Pages artifact and deploys it (on `main`)

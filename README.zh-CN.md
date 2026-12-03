@@ -4,9 +4,10 @@
 
 **浏览器里的 Mermaid 美化器 —— 12 套预设、矢量缩放、PNG/JPG/SVG 导出、可分享链接，零后端。**
 
-[在线体验](https://jiahui-qin.github.io/easy-mermaid/) · [问题反馈](https://github.com/jiahui-qin/easy-mermaid/issues) · [English](./README.md)
+[在线体验](https://mermaid.fatezero.tech) · [问题反馈](https://github.com/jiahui-qin/easy-mermaid/issues) · [English](./README.md)
 
 [![CI](https://github.com/jiahui-qin/easy-mermaid/actions/workflows/deploy.yml/badge.svg)](https://github.com/jiahui-qin/easy-mermaid/actions/workflows/deploy.yml)
+[![Live](https://img.shields.io/badge/live-mermaid.fatezero.tech-f38020?logo=cloudflare)](https://mermaid.fatezero.tech)
 [![Pages](https://img.shields.io/badge/deploy-GitHub%20Pages-3b82f6?logo=github)](https://jiahui-qin.github.io/easy-mermaid/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue?logo=typescript)](https://www.typescriptlang.org/)
@@ -28,7 +29,7 @@ Mermaid 画出来的图**技术上正确，视觉上平庸**。GitHub 原生渲�
 - **放大不糊的矢量缩放** —— 缩放改的是 SVG 元素自身的尺寸，放到 800% 文字依然锐利
 - **导出不翻车** —— PNG / JPG / SVG，多行标签按**视觉行**拆分，画布不被污染
 - **链接即分享** —— 整张图压缩进 URL hash，无服务端、无数据库、无账号
-- **纯静态部署** —— CI 工作流一键发布到 GitHub Pages
+- **纯静态部署** —— 零后端，Cloudflare Pages、GitHub Pages 或任意静态主机均可托管
 
 ## 📸 预设画廊
 
@@ -328,7 +329,12 @@ mermaid 的 `%%{init}%%` 指令会消毒 themeVariables 的值：**只有 `/^[\d
 
 ## 🚢 部署
 
-仓库自带 GitHub Actions 工作流 `.github/workflows/deploy.yml`：
+线上站点运行在 **Cloudflare Pages**，自定义域名 [mermaid.fatezero.tech](https://mermaid.fatezero.tech)。在 Cloudflare Pages 上按默认配置构建即可 —— `BASE_PATH` 默认为 `/`，根域名或 `*.pages.dev` 部署开箱即用：
+
+- **构建命令**：`npm run build`
+- **构建输出目录**：`dist`
+
+仓库同时自带 GitHub Actions 工作流 `.github/workflows/deploy.yml`：
 
 - **CI job** —— `npm ci` → `tsc -b` → `vite build`，每次 push 和 PR 都跑
 - **Pages job** —— 把 `dist/` 作为 Pages artifact 上传并部署（`main` 分支触发）
