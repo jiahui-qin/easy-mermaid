@@ -4,7 +4,7 @@
 
 **A browser-based Mermaid beautifier — 12 presets, vector zoom, PNG/JPG/SVG export, shareable links, and zero backend.**
 
-[Live Demo](https://mermaid.fatezero.tech) · [Report Issues](https://github.com/jiahui-qin/easy-mermaid/issues) · [中文文档](./README.zh-CN.md)
+[Live Demo](https://mermaid.fatezero.tech) · [Report Issues](https://github.com/jiahui-qin/easy-mermaid/issues) · [Contact](mailto:me@fatezero.tech) · [中文文档](./README.zh-CN.md)
 
 [![CI](https://github.com/jiahui-qin/easy-mermaid/actions/workflows/deploy.yml/badge.svg)](https://github.com/jiahui-qin/easy-mermaid/actions/workflows/deploy.yml)
 [![Live](https://img.shields.io/badge/live-mermaid.fatezero.tech-f38020?logo=cloudflare)](https://mermaid.fatezero.tech)

@@ -4,7 +4,7 @@
 
 **浏览器里的 Mermaid 美化器 —— 12 套预设、矢量缩放、PNG/JPG/SVG 导出、可分享链接，零后端。**
 
-[在线体验](https://mermaid.fatezero.tech) · [问题反馈](https://github.com/jiahui-qin/easy-mermaid/issues) · [English](./README.md)
+[在线体验](https://mermaid.fatezero.tech) · [问题反馈](https://github.com/jiahui-qin/easy-mermaid/issues) · [联系邮箱](mailto:me@fatezero.tech) · [English](./README.md)
 
 [![CI](https://github.com/jiahui-qin/easy-mermaid/actions/workflows/deploy.yml/badge.svg)](https://github.com/jiahui-qin/easy-mermaid/actions/workflows/deploy.yml)
 [![Live](https://img.shields.io/badge/live-mermaid.fatezero.tech-f38020?logo=cloudflare)](https://mermaid.fatezero.tech)
