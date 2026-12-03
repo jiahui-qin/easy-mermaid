@@ -422,7 +422,7 @@ input[type='checkbox'] {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
-  width: 380px;
+  width: min(94vw, 380px);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
 }
 
@@ -581,3 +581,75 @@ input[type='checkbox'] {
   flex-shrink: 0;
   user-select: none;
 }
+
+/* === 移动端适配 ===
+   ≤900px：桌面三栏（编辑|预览 + 右侧面板）改为单列纵向流——
+   顶栏 → 编辑器 → 预览 → 配置面板，整页自然滚动。
+   编辑器/预览用视口高度定界（dvh 兼容移动端地址栏伸缩），
+   CodeMirror 的 flex 容器链照常工作。 */
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      'topbar'
+      'main'
+      'panel';
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .main > .editor-area {
+    height: 42vh;
+    height: 42dvh;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: none;
+  }
+
+  .main > .preview-area {
+    height: 46vh;
+    height: 46dvh;
+    max-height: none;
+  }
+
+  .panel {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    max-height: none;
+    /* 底部留出 iOS 安全区，避免内容贴着 home 指示条 */
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar .chip {
+    display: none;
+  }
+
+  .topbar h1 {
+    font-size: 15px;
+  }
+
+  .topbar button,
+  .topbar a.link-btn {
+    padding: 5px 10px;
+  }
+
+  .preset-grid {
+    /* 320px 面板在手机上变成全宽，两列卡片反而更局促 */
+    grid-template-columns: 1fr;
+  }
+}
+

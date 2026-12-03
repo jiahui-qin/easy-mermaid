@@ -188,8 +188,45 @@ td code { white-space: nowrap; }
 
 /* ===== 响应式 ===== */
 @media (max-width: 720px) {
-  .site-nav { display: none; }
-  h1 { font-size: 26px; }
+  /* 顶栏换行:第一行 品牌 + CTA,第二行导航横向滚动 */
+  .site-header .wrap {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 16px;
+    gap: 6px 12px;
+  }
+  .site-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 5px 9px;
+    flex-shrink: 0;
+  }
+  .nav-cta { margin-left: auto; }
+
+  h1 { font-size: 25px; }
   h2 { font-size: 20px; }
-  .cta-box { padding: 22px; }
+  .lead { font-size: 15.5px; }
+  .cta-box { padding: 20px; }
+  .breadcrumb { padding-top: 14px; }
+
+  /* 语法表横向滚动,不挤压正文 */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  pre { font-size: 12.5px; padding: 14px; }
+  figure .fig-frame { padding: 10px; }
+  .wrap { padding: 0 16px; }
 }
