@@ -45,6 +45,10 @@ export default function TopBar({ state, theme, onToggleTheme, onExport }: Props)
         {state.cfg.look === 'handDrawn' ? ` · ${t('topbar.handDrawn')}` : ''}
       </span>
       <div className="spacer" />
+      {/* 教程页是纯静态目录（public/tutorials），相对路径在根域名与子路径托管下都成立 */}
+      <a className="link-btn" href="tutorials/mermaid-syntax/">
+        {t('topbar.tutorials')}
+      </a>
       <button
         onClick={() => setLocale(nextLocale)}
         title={t('app.langLabel')}

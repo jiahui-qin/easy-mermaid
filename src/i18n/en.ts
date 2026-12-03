@@ -21,6 +21,7 @@ export const en = {
   topbar: {
     currentPreset: 'Preset: {preset} · {engine}',
     handDrawn: 'hand-drawn',
+    tutorials: 'Tutorials',
     share: 'Share link',
     copied: 'Copied ✓',
     themeDark: '🌙 Dark',

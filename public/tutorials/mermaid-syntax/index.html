@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mermaid 语法速查表:流程图、时序图、甘特图等 7 种图表写法(附可复制代码)</title>
+  <meta
+    name="description"
+    content="Mermaid 语法速查表:流程图、时序图、甘特图、类图、ER 图、饼图、状态图的常用语法与完整示例,全部代码可直接复制到 GitHub、Obsidian、Notion 中使用。"
+  />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/tutorials/mermaid-syntax/" />
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/tutorials/mermaid-syntax/" />
+  <meta property="og:title" content="Mermaid 语法速查表:7 种图表常用写法(附可复制代码)" />
+  <meta
+    property="og:description"
+    content="流程图、时序图、甘特图、类图、ER 图、饼图、状态图的常用语法与完整示例,代码可直接复制使用。"
+  />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image.png" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="stylesheet" href="../assets/tutorial.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Mermaid 语法速查表:流程图、时序图、甘特图等 7 种图表写法",
+      "description": "Mermaid 常用语法速查,覆盖流程图、时序图、甘特图、类图、ER 图、饼图、状态图,附完整可复制示例。",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Person", "name": "Easy Mermaid" },
+      "publisher": { "@type": "Organization", "name": "Easy Mermaid", "url": "https://mermaid.fatezero.tech/" },
+      "mainEntityOfPage": "https://mermaid.fatezero.tech/tutorials/mermaid-syntax/",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://mermaid.fatezero.tech/" },
+        { "@type": "ListItem", "position": 2, "name": "语法速查", "item": "https://mermaid.fatezero.tech/tutorials/mermaid-syntax/" }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../../">🎨 Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="../mermaid-syntax/" aria-current="page">语法速查</a>
+        <a href="../mermaid-themes/">主题画廊</a>
+        <a href="../mermaid-export/">导出指南</a>
+        <a href="../mermaid-diagram-types/">图表专题</a>
+        <a href="../../../about/">关于</a>
+      </nav>
+      <a class="nav-cta" href="../../../">打开工具</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb">
+      <a href="../../../">首页</a><span class="sep">›</span><span>语法速查</span>
+    </nav>
+
+    <article>
+      <h1>Mermaid 语法速查表:7 种图表常用写法</h1>
+      <p class="lead">
+        Mermaid 是用文本生成图表的标记语言,GitHub、GitLab、Obsidian、Notion 原生支持。这篇速查表整理了 7 种最常用图表的核心语法,
+        每段代码都可以直接复制使用——图里的示例图全部由 <a href="../../../">Easy Mermaid</a> 渲染。
+      </p>
+
+      <h2 id="flowchart">一、流程图(flowchart)</h2>
+      <p>
+        流程图是最常用的图表类型。第一行声明图表类型和方向(<code>TB</code> 自上而下、<code>LR</code> 从左到右),
+        之后每行描述一个节点或一条边:
+      </p>
+      <table>
+        <thead>
+          <tr><th>写法</th><th>含义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>A[文本]</code></td><td>矩形节点</td></tr>
+          <tr><td><code>A(文本)</code></td><td>圆角节点</td></tr>
+          <tr><td><code>A{文本}</code></td><td>菱形(判断)</td></tr>
+          <tr><td><code>A([文本])</code></td><td>体育场形(开始/结束)</td></tr>
+          <tr><td><code>A --&gt; B</code></td><td>实线箭头</td></tr>
+          <tr><td><code>A --&gt;|标签| B</code></td><td>带文字的边</td></tr>
+          <tr><td><code>A -.-&gt; B</code></td><td>虚线箭头</td></tr>
+          <tr><td><code>subgraph 名字 … end</code></td><td>分组框</td></tr>
+        </tbody>
+      </table>
+      <pre><code>flowchart TD
+    A[开始] --&gt; B{是否登录?}
+    B --&gt;|是| C[进入首页]
+    B --&gt;|否| D[跳转登录页]
+    D --&gt; E[输入账号密码]
+    E --&gt; B
+    C --&gt; F[结束]</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/flowchart-modern.svg" alt="Mermaid 流程图示例:登录判断流程" /></div>
+        <figcaption>用「现代」预设渲染的流程图效果</figcaption>
+      </figure>
+      <div class="tip">
+        提示:GitHub 上直接把代码放进 <code>```mermaid</code> 代码块即可渲染。想让图更好看,
+        可以贴进 <a href="../../../">Easy Mermaid</a> 换主题、调布局后导出。
+      </div>
+
+      <h2 id="sequence">二、时序图(sequenceDiagram)</h2>
+      <p>
+        时序图描述对象之间的调用顺序。<code>autonumber</code> 自动加序号,
+        四种箭头区别在于实线/虚线和有无箭头:
+      </p>
+      <table>
+        <thead>
+          <tr><th>写法</th><th>含义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>A-&gt;&gt;B: 消息</code></td><td>实线箭头(请求)</td></tr>
+          <tr><td><code>A--&gt;&gt;B: 消息</code></td><td>虚线箭头(返回)</td></tr>
+          <tr><td><code>participant X as 别名</code></td><td>声明参与者</td></tr>
+          <tr><td><code>actor U</code></td><td>人形参与者</td></tr>
+          <tr><td><code>Note over A,B: 备注</code></td><td>跨对象备注</td></tr>
+          <tr><td><code>loop … end</code></td><td>循环块</td></tr>
+          <tr><td><code>alt … else … end</code></td><td>条件分支块</td></tr>
+        </tbody>
+      </table>
+      <pre><code>sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant B as 浏览器
+    participant S as 服务器
+    U-&gt;&gt;B: 点击登录
+    B-&gt;&gt;S: POST /api/login
+    S--&gt;&gt;B: 200 OK + Token
+    B--&gt;&gt;U: 显示登录成功
+    Note over U,S: 全程 HTTPS 加密</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/sequence-modern.svg" alt="Mermaid 时序图示例:登录请求流程" /></div>
+        <figcaption>带自动序号的登录时序图</figcaption>
+      </figure>
+
+      <h2 id="gantt">三、甘特图(gantt)</h2>
+      <p>
+        甘特图用于项目排期。<code>dateFormat</code> 声明日期格式,任务语法是
+        <code>任务名 :状态, id, 开始时间, 持续时间</code>,用 <code>after id</code> 建立依赖:
+      </p>
+      <pre><code>gantt
+    title 项目排期示例
+    dateFormat YYYY-MM-DD
+    section 设计
+    需求分析     :done,    a1, 2026-01-05, 5d
+    原型设计     :active,  a2, after a1, 7d
+    section 开发
+    前端开发     :         b1, after a2, 10d
+    后端开发     :         b2, after a2, 12d
+    section 测试
+    联调与验收   :         c1, after b1, 5d</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/gantt-modern.svg" alt="Mermaid 甘特图示例:项目排期" /></div>
+        <figcaption>按设计 / 开发 / 测试分区的项目排期</figcaption>
+      </figure>
+      <div class="tip">
+        任务状态有三种:<code>done</code>(已完成,深色)、<code>active</code>(进行中,高亮)、不填(未开始,浅色)。
+      </div>
+
+      <h2 id="class">四、类图(classDiagram)</h2>
+      <p>
+        类图描述类与类之间的关系。<code>+</code> 公有、<code>-</code> 私有,
+        泛型用 <code>~类型~</code>,关系箭头:
+      </p>
+      <table>
+        <thead>
+          <tr><th>写法</th><th>关系</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>A --|&gt; B</code></td><td>继承(A 继承 B)</td></tr>
+          <tr><td><code>A ..|&gt; B</code></td><td>实现接口</td></tr>
+          <tr><td><code>A *-- B</code></td><td>组合</td></tr>
+          <tr><td><code>A o-- B</code></td><td>聚合</td></tr>
+          <tr><td><code>A --&gt; B</code></td><td>关联</td></tr>
+          <tr><td><code>A ..&gt; B</code></td><td>依赖</td></tr>
+        </tbody>
+      </table>
+      <pre><code>classDiagram
+    class 渲染引擎 {
+        +render(代码) RenderResult
+        +polish(svg) SVG
+    }
+    class 预设系统 {
+        +List~Preset~ presets
+        +apply(id) UiConfig
+    }
+    class 导出器 {
+        +exportPNG(scale) File
+        +exportSVG() File
+    }
+    渲染引擎 --&gt; 预设系统 : 读取配置
+    渲染引擎 --&gt; 导出器 : 输出结果</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/class-modern.svg" alt="Mermaid 类图示例:三个类的依赖关系" /></div>
+        <figcaption>类名、方法、关系标签都支持中文</figcaption>
+      </figure>
+
+      <h2 id="er">五、ER 图(erDiagram)</h2>
+      <p>
+        ER 图描述数据库实体关系。基数写法:<code>||</code> 恰好一个、<code>o|</code> 零或一个、
+        <code>}o</code> 零或多个、<code>}|</code> 一个或多个:
+      </p>
+      <pre><code>erDiagram
+    USER ||--o{ ORDER : 下单
+    ORDER ||--|{ ORDER_ITEM : 包含
+    PRODUCT ||--o{ ORDER_ITEM : 出现于
+    USER {
+        string username
+        string email
+    }
+    ORDER {
+        int amount
+        date created_at
+    }</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/er-modern.svg" alt="Mermaid ER 图示例:用户订单商品关系" /></div>
+        <figcaption>用户—订单—商品的三表关系</figcaption>
+      </figure>
+
+      <h2 id="pie">六、饼图(pie)</h2>
+      <p>饼图语法最简单,第一行 <code>pie title 标题</code>,之后每行一个 <code>"名称" : 数值</code>:</p>
+      <pre><code>pie title 前端技能占比
+    "TypeScript" : 40
+    "React" : 30
+    "CSS" : 20
+    "工程化" : 10</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/pie-modern.svg" alt="Mermaid 饼图示例:技能占比" /></div>
+        <figcaption>四类技能占比饼图</figcaption>
+      </figure>
+
+      <h2 id="state">七、状态图(stateDiagram-v2)</h2>
+      <p>
+        状态图描述对象的状态流转。<code>[*]</code> 表示起点和终点,
+        <code>--&gt;</code> 带标签表示状态迁移:
+      </p>
+      <pre><code>stateDiagram-v2
+    [*] --&gt; 草稿
+    草稿 --&gt; 审核中 : 提交
+    审核中 --&gt; 已发布 : 通过
+    审核中 --&gt; 草稿 : 驳回
+    已发布 --&gt; [*]</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/state-modern.svg" alt="Mermaid 状态图示例:内容审核流转" /></div>
+        <figcaption>内容发布的状态机</figcaption>
+      </figure>
+
+      <h2 id="next">写好了,让图更好看</h2>
+      <p>
+        掌握语法之后,下一步是让图「拿得出手」——GitHub 默认渲染只有一种样式,方角、默认字体、单配色。
+        Easy Mermaid 提供 12 套预设主题,粘贴代码即可一键换装,支持导出 PNG / JPG / SVG 和链接分享:
+      </p>
+      <div class="cta-box">
+        <div class="cta-text">
+          <div class="cta-title">把上面的代码贴进去试试</div>
+          <div class="cta-sub">无需注册,纯浏览器渲染,数据不出本地</div>
+        </div>
+        <a class="btn" href="../../../">打开 Easy Mermaid</a>
+      </div>
+      <p>
+        想看 12 套主题的实际效果,见<a href="../mermaid-themes/">主题画廊</a>;
+        时序图和甘特图的进阶用法,见<a href="../mermaid-diagram-types/">图表专题教程</a>。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../../../">Easy Mermaid 首页</a>
+        <a href="../mermaid-syntax/">语法速查</a>
+        <a href="../mermaid-themes/">主题画廊</a>
+        <a href="../mermaid-export/">导出指南</a>
+        <a href="../mermaid-diagram-types/">图表专题</a>
+        <a href="../../../about/">关于</a>
+        <a href="../../../privacy/">隐私政策</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+      </div>
+      <div>© 2026 Easy Mermaid · 纯浏览器渲染,数据不出本地</div>
+    </div>
+  </footer>
+  <script src="../assets/tutorial.js"></script>
+</body>
+</html>

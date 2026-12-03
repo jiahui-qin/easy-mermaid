@@ -1,0 +1,195 @@
+/* Easy Mermaid 教程页共享样式 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --accent: #3b82f6;
+  --accent-strong: #1d4ed8;
+  --violet: #8b5cf6;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --bg: #ffffff;
+  --bg-soft: #f8fafc;
+  --code-bg: #0f172a;
+  --radius: 12px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.75;
+  font-size: 16px;
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== 顶部导航 ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.site-header .wrap {
+  display: flex; align-items: center; gap: 20px;
+  height: 56px;
+}
+.brand {
+  font-weight: 700; font-size: 17px;
+  color: var(--text); text-decoration: none; white-space: nowrap;
+}
+.site-nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+.site-nav a {
+  color: var(--text-light); text-decoration: none;
+  font-size: 14px; padding: 6px 10px; border-radius: 8px;
+  transition: all .15s;
+}
+.site-nav a:hover { color: var(--accent-strong); background: var(--bg-soft); }
+.site-nav a[aria-current] { color: var(--accent-strong); background: #eff6ff; }
+.nav-cta {
+  background: var(--accent); color: #fff !important;
+  padding: 7px 16px !important; border-radius: 999px;
+  font-weight: 600; font-size: 14px;
+  text-decoration: none; white-space: nowrap;
+  transition: background .15s;
+}
+.nav-cta:hover { background: var(--accent-strong); }
+
+/* ===== 面包屑 ===== */
+.breadcrumb {
+  padding: 20px 0 4px;
+  font-size: 13px; color: var(--text-light);
+}
+.breadcrumb a { color: var(--text-light); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent-strong); }
+.breadcrumb .sep { margin: 0 6px; opacity: .5; }
+
+/* ===== 正文 ===== */
+article { padding: 16px 0 48px; }
+h1 {
+  font-size: 32px; line-height: 1.35; font-weight: 800;
+  letter-spacing: -.5px; margin: 8px 0 16px;
+}
+.lead { font-size: 17px; color: var(--text-light); margin-bottom: 32px; }
+h2 {
+  font-size: 24px; font-weight: 700;
+  margin: 48px 0 12px; letter-spacing: -.3px;
+  padding-top: 8px;
+}
+h3 { font-size: 18px; font-weight: 700; margin: 28px 0 8px; }
+p { margin-bottom: 14px; }
+article a { color: var(--accent-strong); }
+ul, ol { padding-left: 24px; margin-bottom: 14px; }
+li { margin-bottom: 6px; }
+strong { font-weight: 700; }
+code:not(pre code) {
+  background: #eef2ff; color: #4338ca;
+  padding: 2px 6px; border-radius: 5px;
+  font-size: .88em;
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+}
+
+/* ===== 代码块 ===== */
+pre {
+  position: relative;
+  background: var(--code-bg); color: #e2e8f0;
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  overflow-x: auto;
+  margin: 16px 0;
+  font-size: 13.5px; line-height: 1.7;
+  font-family: "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+.copy-btn {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(255, 255, 255, .1);
+  color: #cbd5e1; border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 6px; padding: 4px 12px;
+  font-size: 12px; cursor: pointer;
+  transition: all .15s;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, .2); color: #fff; }
+.copy-btn.done { background: #10b981; border-color: #10b981; color: #fff; }
+
+/* ===== 示意图 ===== */
+figure { margin: 20px 0 32px; }
+figure .fig-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  background: var(--bg-soft);
+  overflow-x: auto;
+}
+figure img {
+  display: block;
+  width: 100%; height: auto;
+}
+figcaption {
+  font-size: 13px; color: var(--text-light);
+  margin-top: 10px; text-align: center;
+}
+/* 暗色主题示意图衬底 */
+figure[data-dark] .fig-frame { background: #0f172a; }
+
+/* ===== 表格 ===== */
+table {
+  width: 100%; border-collapse: collapse;
+  margin: 16px 0 24px; font-size: 14px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 14px; text-align: left;
+}
+th { background: var(--bg-soft); font-weight: 600; }
+td code { white-space: nowrap; }
+
+/* ===== CTA 框 ===== */
+.cta-box {
+  margin: 40px 0;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, #eef4ff, #f5f3ff);
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.cta-box .cta-text { flex: 1; min-width: 240px; }
+.cta-box .cta-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.cta-box .cta-sub { font-size: 14px; color: var(--text-light); }
+.cta-box .btn {
+  background: var(--accent); color: #fff;
+  padding: 12px 28px; border-radius: 999px;
+  font-weight: 600; font-size: 15px;
+  text-decoration: none; white-space: nowrap;
+  transition: background .15s;
+}
+.cta-box .btn:hover { background: var(--accent-strong); }
+
+/* ===== 提示块 ===== */
+.tip {
+  background: #eff6ff; border-left: 4px solid var(--accent);
+  padding: 14px 18px; border-radius: 0 10px 10px 0;
+  margin: 18px 0; font-size: 14.5px;
+}
+.tip.warn { background: #fffbeb; border-left-color: #f59e0b; }
+
+/* ===== 页脚 ===== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 48px;
+  font-size: 14px; color: var(--text-light);
+}
+.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 14px;
+}
+.site-footer a { color: var(--text-light); text-decoration: none; }
+.site-footer a:hover { color: var(--accent-strong); }
+
+/* ===== 响应式 ===== */
+@media (max-width: 720px) {
+  .site-nav { display: none; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 20px; }
+  .cta-box { padding: 22px; }
+}

@@ -4,5 +4,4 @@
 User-agent: *
 Allow: /
 
-# sitemap 将在内容页上线后添加：
-# Sitemap: https://mermaid.fatezero.tech/sitemap.xml
+Sitemap: https://mermaid.fatezero.tech/sitemap.xml

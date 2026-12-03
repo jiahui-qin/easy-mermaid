@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mermaid 导出 PNG / SVG 完全指南:导出模糊怎么办、矢量图优势、各场景嵌入建议</title>
+  <meta
+    name="description"
+    content="Mermaid 导出图片常见问题一站式解答:为什么导出的 PNG 模糊、SVG 和 PNG 该选哪个、如何导出高清图贴进 Word / PPT / README,附前后效果对比。"
+  />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/tutorials/mermaid-export/" />
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/tutorials/mermaid-export/" />
+  <meta property="og:title" content="Mermaid 导出 PNG / SVG 完全指南:导出模糊怎么办" />
+  <meta
+    property="og:description"
+    content="为什么导出的 PNG 模糊、SVG 和 PNG 该选哪个、如何导出高清图贴进 Word / PPT / README。"
+  />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image.png" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="stylesheet" href="../assets/tutorial.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Mermaid 导出 PNG / SVG 完全指南",
+      "description": "Mermaid 导出图片的常见问题:PNG 模糊原因、SVG 矢量优势、各办公场景的嵌入建议。",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Person", "name": "Easy Mermaid" },
+      "publisher": { "@type": "Organization", "name": "Easy Mermaid", "url": "https://mermaid.fatezero.tech/" },
+      "mainEntityOfPage": "https://mermaid.fatezero.tech/tutorials/mermaid-export/",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03"
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../../">🎨 Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="../mermaid-syntax/">语法速查</a>
+        <a href="../mermaid-themes/">主题画廊</a>
+        <a href="../mermaid-export/" aria-current="page">导出指南</a>
+        <a href="../mermaid-diagram-types/">图表专题</a>
+        <a href="../../../about/">关于</a>
+      </nav>
+      <a class="nav-cta" href="../../../">打开工具</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb">
+      <a href="../../../">首页</a><span class="sep">›</span><span>导出指南</span>
+    </nav>
+
+    <article>
+      <h1>Mermaid 导出 PNG / SVG 完全指南</h1>
+      <p class="lead">
+        「导出的图放大就糊」「贴进 Word 变马赛克」「PPT 里文字挤成一团」——这些问题的根源和解法,
+        这篇一次讲清。所有示例图由 <a href="../../../">Easy Mermaid</a> 实际导出。
+      </p>
+
+      <h2 id="why-blurry">一、为什么导出的 PNG 是糊的?</h2>
+      <p>
+        Mermaid 在页面上渲染出来的是 <strong>SVG(矢量图)</strong>,而截图或导出成 PNG 时,
+        浏览器按<strong>屏幕像素 1:1</strong> 光栅化。一张 800px 宽的图放进 4K 屏幕 or 投影仪,
+        每个像素被拉伸 2~4 倍,自然糊。解法有两条:
+      </p>
+      <ol>
+        <li><strong>导出 SVG</strong> —— 矢量格式,无限放大不失真,首选</li>
+        <li><strong>导出高倍率 PNG</strong> —— 把光栅化分辨率提到 2x / 3x,代价是文件变大</li>
+      </ol>
+      <div class="tip">
+        Easy Mermaid 的导出支持 1x–4x 缩放,内部按目标分辨率重新光栅化,不是放大已渲染的位图——所以 4x 导出的 PNG 放进 PPT 依然锐利。
+      </div>
+
+      <h2 id="svg-vs-png">二、SVG 还是 PNG?按使用场景选</h2>
+      <table>
+        <thead>
+          <tr><th>场景</th><th>推荐格式</th><th>原因</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>网页 / 博客 / 在线文档</td><td><strong>SVG</strong></td><td>无限缩放,文件小,还能被搜索引擎读到文字</td></tr>
+          <tr><td>GitHub README</td><td>SVG 或 PNG</td><td>GitHub 原生渲染 mermaid 代码块,无需导出;要固定样式就导出</td></tr>
+          <tr><td>Word / PPT</td><td><strong>高倍率 PNG(2x+)</strong></td><td>Office 对 SVG 支持不一,高倍 PNG 兼容性最好</td></tr>
+          <tr><td>微信 / 即时通讯</td><td><strong>PNG</strong></td><td>聊天工具不认 SVG</td></tr>
+          <tr><td>打印</td><td><strong>SVG</strong></td><td>打印机分辨率远超屏幕,矢量保证印刷清晰</td></tr>
+        </tbody>
+      </table>
+      <div class="tip warn">
+        注意 JPG:它有压缩噪点且不支持透明背景,图表场景几乎永远不如 PNG,除非文档系统只收 JPG。
+      </div>
+
+      <h2 id="before-after">三、美化前后差多少?</h2>
+      <p>同一份流程图代码,左边是 Mermaid 默认主题渲染,右边是 Easy Mermaid「现代」预设一键美化后:</p>
+      <h3>默认主题渲染</h3>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/export-before-classic.svg" alt="Mermaid 默认主题渲染的流程图" /></div>
+        <figcaption>默认主题:淡紫节点、默认字体,「能用」但平平无奇</figcaption>
+      </figure>
+      <h3>Easy Mermaid 现代预设</h3>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/export-after-modern.svg" alt="Easy Mermaid 现代预设渲染的同一张流程图" /></div>
+        <figcaption>现代预设:蓝白卡片、柔和折线、节点微投影——同一份代码,零手工调整</figcaption>
+      </figure>
+      <p>
+        两张图用的是<strong>完全相同的代码</strong>,区别只是一次点击。更多风格见
+        <a href="../mermaid-themes/">12 套主题画廊</a>。
+      </p>
+
+      <h2 id="how-to">四、在 Easy Mermaid 里怎么导出</h2>
+      <ol>
+        <li>打开 <a href="../../../" rel="noopener">Easy Mermaid</a>,把 Mermaid 代码贴进左侧编辑器</li>
+        <li>在配置面板挑一套预设,按需微调节点间距、字体、圆角等参数</li>
+        <li>点右上角「导出」,选择 <strong>SVG</strong> 或 <strong>PNG</strong>(可选 1x–4x 倍率)</li>
+        <li>下载的文件直接可用;也可以点「分享」生成链接,对方打开就是你调好的样子</li>
+      </ol>
+      <div class="tip">
+        多行标签、中文长文本在导出时按「视觉行」重新排版,不会出现文字溢出节点的问题;
+        暗色主题导出时会自动带上背景色。
+      </div>
+
+      <h2 id="embed">五、嵌入各平台的注意事项</h2>
+      <ul>
+        <li><strong>Word</strong>:「插入 → 图片」直接选 SVG(Office 2016+ 支持),或 2x PNG 兜底</li>
+        <li><strong>PPT</strong>:SVG 可任意缩放,放映投影都清晰;给透明背景的图配好底色</li>
+        <li><strong>博客(WordPress / Hexo / Hugo)</strong>:SVG 上传后在正文引用,注意别被 CDN 二次压缩</li>
+        <li><strong>微信</strong>:聊天发 PNG;公众号正文贴 PNG(2x),后台会压缩所以倍率给足</li>
+      </ul>
+
+      <div class="cta-box">
+        <div class="cta-text">
+          <div class="cta-title">粘贴代码,一键导出高清图</div>
+          <div class="cta-sub">SVG / PNG(1x–4x)/ JPG 全支持,链接即分享</div>
+        </div>
+        <a class="btn" href="../../../">打开 Easy Mermaid</a>
+      </div>
+      <p>
+        还没上手 Mermaid 语法?从<a href="../mermaid-syntax/">语法速查表</a>开始;
+        时序图、甘特图的进阶玩法见<a href="../mermaid-diagram-types/">图表专题</a>。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../../../">Easy Mermaid 首页</a>
+        <a href="../mermaid-syntax/">语法速查</a>
+        <a href="../mermaid-themes/">主题画廊</a>
+        <a href="../mermaid-export/">导出指南</a>
+        <a href="../mermaid-diagram-types/">图表专题</a>
+        <a href="../../../about/">关于</a>
+        <a href="../../../privacy/">隐私政策</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+      </div>
+      <div>© 2026 Easy Mermaid · 纯浏览器渲染,数据不出本地</div>
+    </div>
+  </footer>
+  <script src="../assets/tutorial.js"></script>
+</body>
+</html>

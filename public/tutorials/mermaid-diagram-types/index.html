@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mermaid 时序图与甘特图实战教程:调用链、激活块、排期依赖的进阶写法</title>
+  <meta
+    name="description"
+    content="Mermaid 时序图与甘特图实战教程:箭头类型、激活块、loop/alt 分支、任务依赖、section 分区的进阶写法,附三套不同主题的完整渲染示例。"
+  />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/tutorials/mermaid-diagram-types/" />
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/tutorials/mermaid-diagram-types/" />
+  <meta property="og:title" content="Mermaid 时序图与甘特图实战教程" />
+  <meta
+    property="og:description"
+    content="时序图的调用链、激活块、分支块;甘特图的任务依赖与排期,三套主题完整示例。"
+  />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image.png" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="stylesheet" href="../assets/tutorial.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Mermaid 时序图与甘特图实战教程",
+      "description": "时序图与甘特图的进阶写法与三套主题的完整渲染示例。",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Person", "name": "Easy Mermaid" },
+      "publisher": { "@type": "Organization", "name": "Easy Mermaid", "url": "https://mermaid.fatezero.tech/" },
+      "mainEntityOfPage": "https://mermaid.fatezero.tech/tutorials/mermaid-diagram-types/",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03"
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../../">🎨 Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="../mermaid-syntax/">语法速查</a>
+        <a href="../mermaid-themes/">主题画廊</a>
+        <a href="../mermaid-export/">导出指南</a>
+        <a href="../mermaid-diagram-types/" aria-current="page">图表专题</a>
+        <a href="../../../about/">关于</a>
+      </nav>
+      <a class="nav-cta" href="../../../">打开工具</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb">
+      <a href="../../../">首页</a><span class="sep">›</span><span>图表专题</span>
+    </nav>
+
+    <article>
+      <h1>Mermaid 时序图与甘特图实战教程</h1>
+      <p class="lead">
+        语法速查表覆盖了「能画出来」,这篇解决「画得专业」:时序图怎么表达调用链和生命周期,
+        甘特图怎么表达依赖和排期,以及如何选主题让图匹配文档气质。示例图由
+        <a href="../../../">Easy Mermaid</a> 用三套不同主题渲染。
+      </p>
+
+      <h2 id="sequence">一、时序图:把一次请求画清楚</h2>
+      <p>
+        时序图的核心是<strong>参与者(participant)按时间轴向下推进</strong>,横向箭头表示消息传递。
+        写好后端接口文档、排查一次调用链,时序图都是最直接的表达。
+      </p>
+
+      <h3>1. 四种箭头,含义不同</h3>
+      <table>
+        <thead>
+          <tr><th>写法</th><th>语义</th><th>典型用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>-&gt;&gt;</code></td><td>实线 + 实心箭头</td><td>同步请求</td></tr>
+          <tr><td><code>--&gt;&gt;</code></td><td>虚线 + 实心箭头</td><td>响应 / 返回值</td></tr>
+          <tr><td><code>-&gt;</code></td><td>实线 + 开放箭头</td><td>异步消息(不等待)</td></tr>
+          <tr><td><code>--&gt;</code></td><td>虚线 + 开放箭头</td><td>异步返回 / 状态通知</td></tr>
+        </tbody>
+      </table>
+      <p>约定俗成的画法:<strong>请求用实线,响应用虚线</strong>。读图的人一眼就能分清「谁在等谁」。</p>
+
+      <h3>2. 激活块(activation)</h3>
+      <p>
+        在消息前用 <code>activate 参与者</code> / 消息后 <code>deactivate 参与者</code> 标出生命周期,
+        或者直接用 <code>+/-</code> 语法挂在消息上:
+      </p>
+      <pre><code>B-&gt;&gt;+S: 请求(激活 S)
+S--&gt;&gt;-B: 响应(结束激活)</code></pre>
+      <p>激活块让「服务器正在处理」「连接还挂着」这类状态在图上可见。</p>
+
+      <h3>3. 控制块:loop / alt / par / opt</h3>
+      <ul>
+        <li><code>loop 每次重试\n … end</code> —— 循环重试逻辑</li>
+        <li><code>alt 成功\n … else 失败\n … end</code> —— 条件分支</li>
+        <li><code>par 并行分支A\n … and 分支B\n … end</code> —— 并行</li>
+        <li><code>opt 可选\n … end</code> —— 可选步骤</li>
+      </ul>
+
+      <h3>4. 完整示例(Tokyo Night 主题)</h3>
+      <p>下面是一段带自动序号、参与者和备注的登录时序,用 Tokyo Night 暗色主题渲染——嵌进暗色文档毫无违和:</p>
+      <pre><code>sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant B as 浏览器
+    participant S as 服务器
+    U-&gt;&gt;B: 点击登录
+    B-&gt;&gt;S: POST /api/login
+    S--&gt;&gt;B: 200 OK + Token
+    B--&gt;&gt;U: 显示登录成功
+    Note over U,S: 全程 HTTPS 加密</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/sequence-tokyo-night.svg" alt="Tokyo Night 主题渲染的登录时序图" /></div>
+        <figcaption>Tokyo Night 主题:深蓝夜空底 + 蓝色强调,适合暗色文档</figcaption>
+      </figure>
+
+      <h2 id="gantt">二、甘特图:把一个排期画可信</h2>
+      <p>
+        甘特图的关键不是画出条形,而是表达<strong>依赖关系</strong>——哪些任务能并行、哪个卡了全局延期。
+        Mermaid 甘特图用 <code>after 任务id</code> 声明依赖,用 <code>section</code> 分阶段:
+      </p>
+
+      <h3>1. 任务语法逐项拆解</h3>
+      <pre><code>任务名 : 状态, 任务id, 起点, 工期</code></pre>
+      <ul>
+        <li><strong>状态</strong>:<code>done</code> 已完成 / <code>active</code> 进行中 / 留空 未开始</li>
+        <li><strong>起点</strong>:绝对日期(<code>2026-01-05</code>)或相对依赖(<code>after a1</code>)</li>
+        <li><strong>工期</strong>:<code>5d</code>、<code>1w</code> 等;不填则默认 1 天</li>
+      </ul>
+
+      <h3>2. 用依赖表达并行与串行</h3>
+      <p>
+        前端开发(<code>b1</code>)和后端开发(<code>b2</code>)都写在 <code>after a2</code> 之后,
+        表示「原型设计完成后两头并行」;联调验收(<code>c1</code>)只依赖 <code>b1</code>——
+        依赖关系本身就是排期逻辑,读图即读计划:
+      </p>
+      <pre><code>gantt
+    title 项目排期示例
+    dateFormat YYYY-MM-DD
+    section 设计
+    需求分析     :done,    a1, 2026-01-05, 5d
+    原型设计     :active,  a2, after a1, 7d
+    section 开发
+    前端开发     :         b1, after a2, 10d
+    后端开发     :         b2, after a2, 12d
+    section 测试
+    联调与验收   :         c1, after b1, 5d</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/gantt-sketch.svg" alt="手绘风主题渲染的项目排期甘特图" /></div>
+        <figcaption>手绘风主题:技术评审、团建场合的轻松表达,不会有「正式排期」的压迫感</figcaption>
+      </figure>
+      <div class="tip">
+        甘特图默认从左到右(<code>LR</code>),方向、条形颜色等都可调;
+        把代码贴进 Easy Mermaid 后切换主题,即可得到匹配文档气质的排期图。
+      </div>
+
+      <h2 id="class">三、类图:模块关系三分钟讲清</h2>
+      <p>
+        类图不只能画面向对象设计,系统模块间的<strong>依赖、组合、聚合</strong>用它表达同样高效。
+        中文类名 + 关系标签,评审时不用来回翻译术语:
+      </p>
+      <pre><code>classDiagram
+    class 渲染引擎 {
+        +render(代码) RenderResult
+        +polish(svg) SVG
+    }
+    class 预设系统 {
+        +List~Preset~ presets
+        +apply(id) UiConfig
+    }
+    class 导出器 {
+        +exportPNG(scale) File
+        +exportSVG() File
+    }
+    渲染引擎 --&gt; 预设系统 : 读取配置
+    渲染引擎 --&gt; 导出器 : 输出结果</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../assets/svg/class-dracula.svg" alt="Dracula 主题渲染的类图" /></div>
+        <figcaption>Dracula 主题:深紫底 + 霓虹紫强调,技术分享的记忆点</figcaption>
+      </figure>
+
+      <h2 id="recap">小结</h2>
+      <ul>
+        <li>时序图:请求实线、响应虚线,激活块表达生命周期,loop/alt 表达控制流</li>
+        <li>甘特图:<code>after</code> 依赖是灵魂,section 分阶段,状态用颜色区分</li>
+        <li>类图:模块关系比字段列表更重要,中文标签降低阅读门槛</li>
+        <li>主题即表达:正式文档用现代/GitHub,技术分享用手绘/赛博朋克</li>
+      </ul>
+      <div class="cta-box">
+        <div class="cta-text">
+          <div class="cta-title">把教程里的代码贴进去练手</div>
+          <div class="cta-sub">12 套主题随意切换,导出 SVG / PNG</div>
+        </div>
+        <a class="btn" href="../../../">打开 Easy Mermaid</a>
+      </div>
+      <p>
+        基础语法参考<a href="../mermaid-syntax/">语法速查表</a>;
+        12 套主题的完整对比见<a href="../mermaid-themes/">主题画廊</a>。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../../../">Easy Mermaid 首页</a>
+        <a href="../mermaid-syntax/">语法速查</a>
+        <a href="../mermaid-themes/">主题画廊</a>
+        <a href="../mermaid-export/">导出指南</a>
+        <a href="../mermaid-diagram-types/">图表专题</a>
+        <a href="../../../about/">关于</a>
+        <a href="../../../privacy/">隐私政策</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+      </div>
+      <div>© 2026 Easy Mermaid · 纯浏览器渲染,数据不出本地</div>
+    </div>
+  </footer>
+  <script src="../assets/tutorial.js"></script>
+</body>
+</html>

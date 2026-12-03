@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于 Easy Mermaid —— 为什么做一个浏览器里的 Mermaid 美化器</title>
+  <meta
+    name="description"
+    content="Easy Mermaid 是一个纯浏览器渲染的 Mermaid 美化工具:12 套主题、矢量缩放、PNG/JPG/SVG 导出、链接分享,零后端零注册。这是它的故事。"
+  />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/about/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/about/" />
+  <meta property="og:title" content="关于 Easy Mermaid" />
+  <meta
+    property="og:description"
+    content="为什么做一个浏览器里的 Mermaid 美化器:12 套主题、零后端、数据不出本地。"
+  />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image.png" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="stylesheet" href="../tutorials/assets/tutorial.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">🎨 Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="../tutorials/mermaid-syntax/">语法速查</a>
+        <a href="../tutorials/mermaid-themes/">主题画廊</a>
+        <a href="../tutorials/mermaid-export/">导出指南</a>
+        <a href="../tutorials/mermaid-diagram-types/">图表专题</a>
+        <a href="../about/" aria-current="page">关于</a>
+      </nav>
+      <a class="nav-cta" href="../">打开工具</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb">
+      <a href="../">首页</a><span class="sep">›</span><span>关于</span>
+    </nav>
+
+    <article>
+      <h1>关于 Easy Mermaid</h1>
+      <p class="lead">
+        Easy Mermaid 是一个跑在浏览器里的 Mermaid 美化器:贴代码、选主题、导出图,三步完成。
+        没有账号、没有服务端、没有上传——你的代码从头到尾没离开过你的浏览器。
+      </p>
+
+      <h2>为什么做这个工具</h2>
+      <p>
+        Mermaid 让「用文字画图」成为可能,GitHub、Obsidian、Notion 的原生支持让它无处不在。
+        但默认渲染只有一副面孔:淡紫方框、默认字体、固定的间距。想把图贴进设计文档、技术方案
+        或者 PPT,总差一口气——「技术上正确,视觉上平庸」。
+      </p>
+      <p>
+        市面上的方案要么是本地装 CLI 工具,要么是功能过载的在线编辑器。Easy Mermaid 想做的
+        是中间那条路:<strong>打开就能用,点一下就好看,导出拿走不回头</strong>。
+      </p>
+
+      <h2>核心特性</h2>
+      <ul>
+        <li><strong>12 套精选主题</strong> —— 从 Notion 卡片风到 Tokyo Night、Dracula、赛博朋克,总有一套配得上你的文档</li>
+        <li><strong>放大不糊的矢量缩放</strong> —— 缩放改的是 SVG 自身尺寸,800% 缩放文字依然锐利</li>
+        <li><strong>导出不翻车</strong> —— PNG(1x–4x)/ JPG / SVG,多行标签按视觉行重排,画布不被污染</li>
+        <li><strong>链接即分享</strong> —— 整张图压进 URL hash,发给同事打开就是你调好的样子</li>
+        <li><strong>中英双语界面</strong> —— 跟随浏览器语言,右上角随时切换</li>
+      </ul>
+
+      <h2>技术上的坚持</h2>
+      <p>
+        纯静态站点(Vite + React + TypeScript),渲染全部发生在你的浏览器里。
+        不采集你的图表内容,不存任何用户数据;分享链接只存在于你发出去的那条 URL 里。
+        详见<a href="../privacy/">隐私政策</a>。
+      </p>
+
+      <h2>联系我</h2>
+      <p>
+        有想法、发现问题、想聊聊合作?邮件给我:
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>;
+        也欢迎到 <a href="https://github.com/jiahui-qin/easy-mermaid" target="_blank" rel="noopener">GitHub 仓库</a>
+        提 Issue 和 PR——加一套主题、加一门语言都是很好的第一次贡献。
+      </p>
+
+      <div class="cta-box">
+        <div class="cta-text">
+          <div class="cta-title">直接试试</div>
+          <div class="cta-sub">粘贴你的第一段 Mermaid 代码</div>
+        </div>
+        <a class="btn" href="../">打开 Easy Mermaid</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../">Easy Mermaid 首页</a>
+        <a href="../tutorials/mermaid-syntax/">语法速查</a>
+        <a href="../tutorials/mermaid-themes/">主题画廊</a>
+        <a href="../tutorials/mermaid-export/">导出指南</a>
+        <a href="../tutorials/mermaid-diagram-types/">图表专题</a>
+        <a href="../about/">关于</a>
+        <a href="../privacy/">隐私政策</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+      </div>
+      <div>© 2026 Easy Mermaid · 纯浏览器渲染,数据不出本地</div>
+    </div>
+  </footer>
+</body>
+</html>

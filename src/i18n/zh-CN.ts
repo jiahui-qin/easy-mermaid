@@ -19,6 +19,7 @@ export const zhCN: TranslationTree = {
   topbar: {
     currentPreset: '当前预设：{preset} · {engine}',
     handDrawn: '手绘',
+    tutorials: '教程',
     share: '分享链接',
     copied: '已复制 ✓',
     themeDark: '🌙 暗色',
