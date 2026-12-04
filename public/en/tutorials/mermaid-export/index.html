@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Exporting Mermaid to PNG / SVG: Why Exports Look Blurry, and How to Fix It</title>
+  <meta
+    name="description"
+    content="Everything about exporting Mermaid diagrams: why exported PNGs look blurry, SVG vs PNG vs JPG, and how to get crisp images into Word, PowerPoint, READMEs and chat apps — with before/after examples."
+  />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/en/tutorials/mermaid-export/" />
+  <link rel="alternate" hreflang="en" href="https://mermaid.fatezero.tech/en/tutorials/mermaid-export/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mermaid.fatezero.tech/tutorials/mermaid-export/" />
+  <link rel="alternate" hreflang="x-default" href="https://mermaid.fatezero.tech/en/tutorials/mermaid-export/" />
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/en/tutorials/mermaid-export/" />
+  <meta property="og:title" content="Exporting Mermaid to PNG / SVG: The Complete Guide" />
+  <meta
+    property="og:description"
+    content="Why exported PNGs look blurry, SVG vs PNG vs JPG, and how to get crisp diagrams into Word, PPT and READMEs."
+  />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image-en.png" />
+  <meta property="og:locale" content="en_US" />
+  <link rel="stylesheet" href="../../../tutorials/assets/tutorial.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Exporting Mermaid to PNG / SVG: The Complete Guide",
+      "description": "Why Mermaid PNG exports look blurry, the SVG-vs-PNG tradeoff, and per-platform embedding advice.",
+      "inLanguage": "en",
+      "author": { "@type": "Person", "name": "Easy Mermaid" },
+      "publisher": { "@type": "Organization", "name": "Easy Mermaid", "url": "https://mermaid.fatezero.tech/" },
+      "mainEntityOfPage": "https://mermaid.fatezero.tech/en/tutorials/mermaid-export/",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04"
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../">🎨 Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="../mermaid-syntax/">Syntax Cheatsheet</a>
+        <a href="../mermaid-themes/">Theme Gallery</a>
+        <a href="../mermaid-export/" aria-current="page">Export Guide</a>
+        <a href="../mermaid-diagram-types/">Diagram Guide</a>
+        <a href="../../about/">About</a>
+      </nav>
+      <a class="nav-cta" href="../../">Open the app</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb">
+      <a href="../../">Home</a><span class="sep">›</span><span>Export Guide</span>
+    </nav>
+
+    <article>
+      <h1>Exporting Mermaid to PNG / SVG: The Complete Guide</h1>
+      <p class="lead">
+        “My export looks blurry when I zoom”, “it turns into mosaic in Word”, “the text is
+        cramped in PowerPoint” — the root causes and fixes, all in one place. Every example
+        image below was actually exported from <a href="../../">Easy Mermaid</a>.
+      </p>
+
+      <h2 id="why-blurry">1. Why is my exported PNG blurry?</h2>
+      <p>
+        Mermaid renders on screen as <strong>SVG (vector graphics)</strong>. When you screenshot
+        it or export as PNG, the browser rasterizes at <strong>1:1 screen pixels</strong>. An
+        800px-wide image stretched 2–4× on a 4K display or projector looks mushy by definition.
+        Two fixes:
+      </p>
+      <ol>
+        <li><strong>Export SVG</strong> — a vector format, infinitely zoomable without loss. The first choice.</li>
+        <li><strong>Export high-scale PNG</strong> — rasterize at 2x / 3x resolution; the cost is a bigger file.</li>
+      </ol>
+      <div class="tip">
+        Easy Mermaid supports 1x–4x export scales and re-rasterizes at the target resolution
+        internally — it does not upscale an already-rendered bitmap. That's why a 4x PNG stays
+        sharp on a projector.
+      </div>
+
+      <h2 id="svg-vs-png">2. SVG or PNG? Decide by destination</h2>
+      <table>
+        <thead>
+          <tr><th>Destination</th><th>Best format</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Websites / blogs / online docs</td><td><strong>SVG</strong></td><td>Unlimited scaling, small files, and the text stays readable to search engines</td></tr>
+          <tr><td>GitHub README</td><td>SVG or PNG</td><td>GitHub renders mermaid code blocks natively; export only when you need a fixed style</td></tr>
+          <tr><td>Word / PowerPoint</td><td><strong>High-scale PNG (2x+)</strong></td><td>Office's SVG support is inconsistent; high-scale PNG is the most compatible</td></tr>
+          <tr><td>Chat apps (WeChat, Slack…)</td><td><strong>PNG</strong></td><td>Messengers don't accept SVG</td></tr>
+          <tr><td>Print</td><td><strong>SVG</strong></td><td>Printers far out-resolve screens; vectors guarantee crisp output</td></tr>
+        </tbody>
+      </table>
+      <div class="tip warn">
+        About JPG: compression artifacts plus no transparency make it strictly worse than PNG
+        for diagrams — unless a system only accepts JPG.
+      </div>
+
+      <h2 id="before-after">3. How much difference does beautifying make?</h2>
+      <p>Same flowchart code: on the left, Mermaid's default theme; on the right, Easy Mermaid's “Modern” preset with one click:</p>
+      <h3>Default theme</h3>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/export-before-classic.svg" alt="Mermaid flowchart with the default theme" /></div>
+        <figcaption>Default theme: lilac nodes, default fonts — functional, forgettable</figcaption>
+      </figure>
+      <h3>Easy Mermaid “Modern” preset</h3>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/export-after-modern.svg" alt="The same flowchart with the Modern preset" /></div>
+        <figcaption>Modern preset: blue-white cards, soft orthogonal edges, subtle node shadows — same code, zero manual tuning</figcaption>
+      </figure>
+      <p>
+        Both figures come from <strong>exactly the same code</strong> — the difference is one
+        click. More looks in the <a href="../mermaid-themes/">12-theme gallery</a>.
+      </p>
+
+      <h2 id="how-to">4. How to export in Easy Mermaid</h2>
+      <ol>
+        <li>Open <a href="../../">Easy Mermaid</a> and paste your Mermaid code into the editor</li>
+        <li>Pick a preset in the config panel; fine-tune spacing, fonts, corner radius as needed</li>
+        <li>Click “Export” in the top-right, choose <strong>SVG</strong> or <strong>PNG</strong> (with 1x–4x scale)</li>
+        <li>The downloaded file is ready to use — or click “Share” to get a link that opens your exact configuration</li>
+      </ol>
+      <div class="tip">
+        Multi-line labels and long text are re-laid-out by “visual line” on export, so text
+        never overflows its node. Dark themes automatically bake in their background color.
+      </div>
+
+      <h2 id="embed">5. Platform-specific notes</h2>
+      <ul>
+        <li><strong>Word</strong>: Insert → Pictures → select the SVG (Office 2016+), or a 2x PNG as fallback</li>
+        <li><strong>PowerPoint</strong>: SVG scales freely and stays sharp on projectors; watch contrast if your diagram has a transparent background</li>
+        <li><strong>Blogs (WordPress / Hexo / Hugo)</strong>: Upload the SVG and reference it; make sure your CDN doesn't recompress SVGs</li>
+        <li><strong>WeChat</strong>: Send PNG in chat; paste a 2x PNG into Official Account articles since the backend recompresses images</li>
+      </ul>
+
+      <div class="cta-box">
+        <div class="cta-text">
+          <div class="cta-title">Paste code, export crisp images</div>
+          <div class="cta-sub">SVG / PNG (1x–4x) / JPG, plus shareable links</div>
+        </div>
+        <a class="btn" href="../../">Open Easy Mermaid</a>
+      </div>
+      <p>
+        New to Mermaid syntax? Start with the <a href="../mermaid-syntax/">Syntax Cheatsheet</a>.
+        Sequence and Gantt deep-dives live in the <a href="../mermaid-diagram-types/">Diagram Guide</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../../">Easy Mermaid home</a>
+        <a href="../mermaid-syntax/">Syntax Cheatsheet</a>
+        <a href="../mermaid-themes/">Theme Gallery</a>
+        <a href="../mermaid-export/">Export Guide</a>
+        <a href="../mermaid-diagram-types/">Diagram Guide</a>
+        <a href="../../about/">About</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+        <a href="../../../tutorials/mermaid-export/">中文版</a>
+      </div>
+      <div>© 2026 Easy Mermaid · Rendered entirely in your browser — your data never leaves it</div>
+    </div>
+  </footer>
+  <script src="../../../tutorials/assets/tutorial.js"></script>
+</body>
+</html>

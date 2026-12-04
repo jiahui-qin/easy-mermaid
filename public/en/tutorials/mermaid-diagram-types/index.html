@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Mermaid Sequence &amp; Gantt Diagrams in Practice: Arrows, Activations, Dependencies</title>
+  <meta
+    name="description"
+    content="A practical guide to Mermaid sequence and Gantt diagrams: arrow semantics, activation blocks, loop/alt/par constructs, task dependencies and sections — with three full themed examples."
+  />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/en/tutorials/mermaid-diagram-types/" />
+  <link rel="alternate" hreflang="en" href="https://mermaid.fatezero.tech/en/tutorials/mermaid-diagram-types/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mermaid.fatezero.tech/tutorials/mermaid-diagram-types/" />
+  <link rel="alternate" hreflang="x-default" href="https://mermaid.fatezero.tech/en/tutorials/mermaid-diagram-types/" />
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/en/tutorials/mermaid-diagram-types/" />
+  <meta property="og:title" content="Mermaid Sequence &amp; Gantt Diagrams in Practice" />
+  <meta
+    property="og:description"
+    content="Call chains, activation blocks, branch blocks, task dependencies and scheduling — with three themed examples."
+  />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image-en.png" />
+  <meta property="og:locale" content="en_US" />
+  <link rel="stylesheet" href="../../../tutorials/assets/tutorial.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Mermaid Sequence & Gantt Diagrams in Practice",
+      "description": "Advanced sequence and Gantt syntax with three fully themed renderings.",
+      "inLanguage": "en",
+      "author": { "@type": "Person", "name": "Easy Mermaid" },
+      "publisher": { "@type": "Organization", "name": "Easy Mermaid", "url": "https://mermaid.fatezero.tech/" },
+      "mainEntityOfPage": "https://mermaid.fatezero.tech/en/tutorials/mermaid-diagram-types/",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04"
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../">🎨 Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="../mermaid-syntax/">Syntax Cheatsheet</a>
+        <a href="../mermaid-themes/">Theme Gallery</a>
+        <a href="../mermaid-export/">Export Guide</a>
+        <a href="../mermaid-diagram-types/" aria-current="page">Diagram Guide</a>
+        <a href="../../about/">About</a>
+      </nav>
+      <a class="nav-cta" href="../../">Open the app</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb">
+      <a href="../../">Home</a><span class="sep">›</span><span>Diagram Guide</span>
+    </nav>
+
+    <article>
+      <h1>Mermaid Sequence &amp; Gantt Diagrams in Practice</h1>
+      <p class="lead">
+        The cheatsheet covers “make it draw”; this guide covers “make it professional”:
+        expressing call chains and lifecycles in sequence diagrams, dependencies and schedules
+        in Gantt charts — and picking a theme that matches your document. Examples are rendered
+        by <a href="../../">Easy Mermaid</a> in three different themes.
+      </p>
+
+      <h2 id="sequence">1. Sequence diagrams: get a request across</h2>
+      <p>
+        The core idea: <strong>participants run top-to-bottom along a timeline</strong>, and
+        horizontal arrows represent messages. For API docs and call-chain debugging, nothing
+        beats a sequence diagram.
+      </p>
+
+      <h3>1. Four arrows, four meanings</h3>
+      <table>
+        <thead>
+          <tr><th>Syntax</th><th>Semantics</th><th>Typical use</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>-&gt;&gt;</code></td><td>Solid line, filled arrowhead</td><td>Synchronous request</td></tr>
+          <tr><td><code>--&gt;&gt;</code></td><td>Dotted line, filled arrowhead</td><td>Response / return value</td></tr>
+          <tr><td><code>-&gt;</code></td><td>Solid line, open arrowhead</td><td>Async message (no waiting)</td></tr>
+          <tr><td><code>--&gt;</code></td><td>Dotted line, open arrowhead</td><td>Async return / status notice</td></tr>
+        </tbody>
+      </table>
+      <p>The convention: <strong>requests are solid, responses are dotted</strong>. Readers can tell at a glance who is waiting on whom.</p>
+
+      <h3>2. Activation blocks</h3>
+      <p>
+        Mark lifecycles with <code>activate Participant</code> / <code>deactivate Participant</code>
+        around a message, or use the <code>+/-</code> shorthand attached to the message itself:
+      </p>
+      <pre><code>B-&gt;&gt;+S: request (activates S)
+S--&gt;&gt;-B: response (ends activation)</code></pre>
+      <p>Activations make “the server is busy processing” or “the connection is still open” visible on the diagram.</p>
+
+      <h3>3. Control blocks: loop / alt / par / opt</h3>
+      <ul>
+        <li><code>loop each retry\n … end</code> — retry loops</li>
+        <li><code>alt success\n … else failure\n … end</code> — conditional branches</li>
+        <li><code>par branch A\n … and branch B\n … end</code> — parallelism</li>
+        <li><code>opt optional\n … end</code> — optional steps</li>
+      </ul>
+
+      <h3>4. Full example (Tokyo Night theme)</h3>
+      <p>A sign-in sequence with auto-numbering, participants and a note, rendered in Tokyo Night — at home in any dark-themed doc:</p>
+      <pre><code>sequenceDiagram
+    autonumber
+    actor U as User
+    participant B as Browser
+    participant S as Server
+    U-&gt;&gt;B: Click "Sign in"
+    B-&gt;&gt;S: POST /api/login
+    S--&gt;&gt;B: 200 OK + Token
+    B--&gt;&gt;U: Show success
+    Note over U,S: All traffic over HTTPS</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/sequence-tokyo-night.svg" alt="Sign-in sequence diagram in the Tokyo Night theme" /></div>
+        <figcaption>Tokyo Night: deep indigo ground with blue accents, perfect for dark docs</figcaption>
+      </figure>
+
+      <h2 id="gantt">2. Gantt charts: make a schedule believable</h2>
+      <p>
+        The point of a Gantt chart is not the bars — it's the <strong>dependencies</strong>:
+        which tasks can run in parallel, and which one slipping delays everything.
+        Mermaid declares dependencies with <code>after taskId</code> and phases with
+        <code>section</code>:
+      </p>
+
+      <h3>1. Task syntax, piece by piece</h3>
+      <pre><code>Task name : state, task id, start, duration</code></pre>
+      <ul>
+        <li><strong>state</strong>: <code>done</code> / <code>active</code> / omitted (not started)</li>
+        <li><strong>start</strong>: an absolute date (<code>2026-01-05</code>) or a dependency (<code>after a1</code>)</li>
+        <li><strong>duration</strong>: <code>5d</code>, <code>1w</code>, etc.; defaults to 1 day when omitted</li>
+      </ul>
+
+      <h3>2. Dependencies express parallel vs. serial</h3>
+      <p>
+        Frontend (<code>b1</code>) and backend (<code>b2</code>) both start <code>after a2</code> —
+        “once the prototype is done, both tracks run in parallel”. Integration testing
+        (<code>c1</code>) depends only on <code>b1</code>. The dependency graph <em>is</em> the
+        plan; reading the diagram means reading the schedule:
+      </p>
+      <pre><code>gantt
+    title Project schedule
+    dateFormat YYYY-MM-DD
+    section Design
+    Requirements      :done,    a1, 2026-01-05, 5d
+    Prototype         :active,  a2, after a1, 7d
+    section Build
+    Frontend          :         b1, after a2, 10d
+    Backend           :         b2, after a2, 12d
+    section QA
+    Integration test  :         c1, after b1, 5d</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/gantt-sketch.svg" alt="Project schedule Gantt chart in the Sketch theme" /></div>
+        <figcaption>Sketch theme: a relaxed take for reviews and team syncs — no “formal schedule” pressure</figcaption>
+      </figure>
+      <div class="tip">
+        Gantt charts read left-to-right (<code>LR</code>), and direction and bar colors are all
+        adjustable. Paste the code into Easy Mermaid and switch themes to match your document's tone.
+      </div>
+
+      <h2 id="class">3. Class diagrams: module relationships in three minutes</h2>
+      <p>
+        Class diagrams aren't only for OOP design — they express <strong>dependency,
+        composition and aggregation</strong> between system modules just as well. Descriptive
+        class names and labeled relationships mean no terminology ping-pong in reviews:
+      </p>
+      <pre><code>classDiagram
+    class RenderEngine {
+        +render(code) RenderResult
+        +polish(svg) SVG
+    }
+    class PresetSystem {
+        +List~Preset~ presets
+        +apply(id) UiConfig
+    }
+    class Exporter {
+        +exportPNG(scale) File
+        +exportSVG() File
+    }
+    RenderEngine --&gt; PresetSystem : reads config
+    RenderEngine --&gt; Exporter : outputs result</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/class-dracula.svg" alt="Class diagram in the Dracula theme" /></div>
+        <figcaption>Dracula theme: deep violet ground + neon accents — memorable in tech talks</figcaption>
+      </figure>
+
+      <h2 id="recap">Recap</h2>
+      <ul>
+        <li>Sequence diagrams: solid requests, dotted responses; activations show lifecycles; loop/alt express control flow</li>
+        <li>Gantt charts: <code>after</code> dependencies are the soul; sections group phases; states color the bars</li>
+        <li>Class diagrams: relationships beat field lists; descriptive labels lower the reading barrier</li>
+        <li>Theme is expression: Modern/GitHub for formal docs, Sketch/Cyberpunk for talks</li>
+      </ul>
+      <div class="cta-box">
+        <div class="cta-text">
+          <div class="cta-title">Paste the examples and practice</div>
+          <div class="cta-sub">12 themes, unlimited switching, SVG / PNG export</div>
+        </div>
+        <a class="btn" href="../../">Open Easy Mermaid</a>
+      </div>
+      <p>
+        For basic syntax, see the <a href="../mermaid-syntax/">Syntax Cheatsheet</a>;
+        all 12 themes are compared in the <a href="../mermaid-themes/">Theme Gallery</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../../">Easy Mermaid home</a>
+        <a href="../mermaid-syntax/">Syntax Cheatsheet</a>
+        <a href="../mermaid-themes/">Theme Gallery</a>
+        <a href="../mermaid-export/">Export Guide</a>
+        <a href="../mermaid-diagram-types/">Diagram Guide</a>
+        <a href="../../about/">About</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+        <a href="../../../tutorials/mermaid-diagram-types/">中文版</a>
+      </div>
+      <div>© 2026 Easy Mermaid · Rendered entirely in your browser — your data never leaves it</div>
+    </div>
+  </footer>
+  <script src="../../../tutorials/assets/tutorial.js"></script>
+</body>
+</html>

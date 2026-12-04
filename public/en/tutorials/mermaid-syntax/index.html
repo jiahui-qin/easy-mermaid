@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Mermaid Syntax Cheatsheet: Flowcharts, Sequence, Gantt &amp; 4 More (Copy-Paste Examples)</title>
+  <meta
+    name="description"
+    content="A Mermaid syntax cheatsheet covering flowcharts, sequence diagrams, Gantt charts, class, ER, pie and state diagrams — every example is copy-paste ready for GitHub, Obsidian and Notion."
+  />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/en/tutorials/mermaid-syntax/" />
+  <link rel="alternate" hreflang="en" href="https://mermaid.fatezero.tech/en/tutorials/mermaid-syntax/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mermaid.fatezero.tech/tutorials/mermaid-syntax/" />
+  <link rel="alternate" hreflang="x-default" href="https://mermaid.fatezero.tech/en/tutorials/mermaid-syntax/" />
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/en/tutorials/mermaid-syntax/" />
+  <meta property="og:title" content="Mermaid Syntax Cheatsheet: 7 Diagram Types (Copy-Paste Examples)" />
+  <meta
+    property="og:description"
+    content="Core syntax for flowcharts, sequence, Gantt, class, ER, pie and state diagrams — with complete copy-paste examples."
+  />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image-en.png" />
+  <meta property="og:locale" content="en_US" />
+  <link rel="stylesheet" href="../../../tutorials/assets/tutorial.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Mermaid Syntax Cheatsheet: 7 Diagram Types",
+      "description": "Core Mermaid syntax for flowcharts, sequence, Gantt, class, ER, pie and state diagrams, with complete copy-paste examples.",
+      "inLanguage": "en",
+      "author": { "@type": "Person", "name": "Easy Mermaid" },
+      "publisher": { "@type": "Organization", "name": "Easy Mermaid", "url": "https://mermaid.fatezero.tech/" },
+      "mainEntityOfPage": "https://mermaid.fatezero.tech/en/tutorials/mermaid-syntax/",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04"
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mermaid.fatezero.tech/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Syntax Cheatsheet", "item": "https://mermaid.fatezero.tech/en/tutorials/mermaid-syntax/" }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../">🎨 Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="../mermaid-syntax/" aria-current="page">Syntax Cheatsheet</a>
+        <a href="../mermaid-themes/">Theme Gallery</a>
+        <a href="../mermaid-export/">Export Guide</a>
+        <a href="../mermaid-diagram-types/">Diagram Guide</a>
+        <a href="../../about/">About</a>
+      </nav>
+      <a class="nav-cta" href="../../">Open the app</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb">
+      <a href="../../">Home</a><span class="sep">›</span><span>Syntax Cheatsheet</span>
+    </nav>
+
+    <article>
+      <h1>Mermaid Syntax Cheatsheet: 7 Diagram Types</h1>
+      <p class="lead">
+        Mermaid turns text into diagrams — GitHub, GitLab, Obsidian and Notion render it natively.
+        This cheatsheet covers the core syntax of the 7 most useful diagram types.
+        Every code block is copy-paste ready, and every rendered example was produced by
+        <a href="../../">Easy Mermaid</a>.
+      </p>
+
+      <h2 id="flowchart">1. Flowcharts (flowchart)</h2>
+      <p>
+        The workhorse of Mermaid. The first line declares the diagram type and direction
+        (<code>TB</code> top-to-bottom, <code>LR</code> left-to-right); each following line
+        describes a node or an edge:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Syntax</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>A[Text]</code></td><td>Rectangle node</td></tr>
+          <tr><td><code>A(Text)</code></td><td>Rounded node</td></tr>
+          <tr><td><code>A{Text}</code></td><td>Diamond (decision)</td></tr>
+          <tr><td><code>A([Text])</code></td><td>Stadium shape (start/end)</td></tr>
+          <tr><td><code>A --&gt; B</code></td><td>Solid arrow</td></tr>
+          <tr><td><code>A --&gt;|label| B</code></td><td>Edge with text</td></tr>
+          <tr><td><code>A -.-&gt; B</code></td><td>Dotted arrow</td></tr>
+          <tr><td><code>subgraph name … end</code></td><td>Grouping box</td></tr>
+        </tbody>
+      </table>
+      <pre><code>flowchart TD
+    A[Start] --&gt; B{Logged in?}
+    B --&gt;|Yes| C[Go to home]
+    B --&gt;|No| D[Redirect to login]
+    D --&gt; E[Enter credentials]
+    E --&gt; B
+    C --&gt; F[End]</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/flowchart-modern.svg" alt="Mermaid flowchart example: login decision flow" /></div>
+        <figcaption>The same flowchart rendered with the “Modern” preset</figcaption>
+      </figure>
+      <div class="tip">
+        Tip: on GitHub, just put the code inside a <code>```mermaid</code> fenced block.
+        To make it look great, paste it into <a href="../../">Easy Mermaid</a>, pick a theme
+        and export.
+      </div>
+
+      <h2 id="sequence">2. Sequence Diagrams (sequenceDiagram)</h2>
+      <p>
+        Sequence diagrams capture call order between objects. <code>autonumber</code> adds
+        numbering; the four arrow styles differ in solid vs. dotted lines and arrowheads:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Syntax</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>A-&gt;&gt;B: message</code></td><td>Solid arrowhead (request)</td></tr>
+          <tr><td><code>A--&gt;&gt;B: message</code></td><td>Dotted arrowhead (response)</td></tr>
+          <tr><td><code>participant X as Alias</code></td><td>Declare a participant</td></tr>
+          <tr><td><code>actor U</code></td><td>Human-shaped participant</td></tr>
+          <tr><td><code>Note over A,B: note</code></td><td>Note spanning objects</td></tr>
+          <tr><td><code>loop … end</code></td><td>Loop block</td></tr>
+          <tr><td><code>alt … else … end</code></td><td>Conditional branch block</td></tr>
+        </tbody>
+      </table>
+      <pre><code>sequenceDiagram
+    autonumber
+    actor U as User
+    participant B as Browser
+    participant S as Server
+    U-&gt;&gt;B: Click "Sign in"
+    B-&gt;&gt;S: POST /api/login
+    S--&gt;&gt;B: 200 OK + Token
+    B--&gt;&gt;U: Show success
+    Note over U,S: All traffic over HTTPS</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/sequence-modern.svg" alt="Mermaid sequence diagram example: sign-in flow" /></div>
+        <figcaption>A sign-in sequence with auto-numbered messages</figcaption>
+      </figure>
+
+      <h2 id="gantt">3. Gantt Charts (gantt)</h2>
+      <p>
+        Gantt charts visualize project schedules. <code>dateFormat</code> declares the date
+        format; task syntax is <code>Task : state, id, start, duration</code>, and
+        <code>after id</code> creates dependencies:
+      </p>
+      <pre><code>gantt
+    title Project schedule
+    dateFormat YYYY-MM-DD
+    section Design
+    Requirements      :done,    a1, 2026-01-05, 5d
+    Prototype         :active,  a2, after a1, 7d
+    section Build
+    Frontend          :         b1, after a2, 10d
+    Backend           :         b2, after a2, 12d
+    section QA
+    Integration test  :         c1, after b1, 5d</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/gantt-modern.svg" alt="Mermaid Gantt chart example: project schedule" /></div>
+        <figcaption>A schedule split into Design / Build / QA sections</figcaption>
+      </figure>
+      <div class="tip">
+        Task states: <code>done</code> (finished, dark), <code>active</code> (in progress,
+        highlighted), or omitted (not started, light).
+      </div>
+
+      <h2 id="class">4. Class Diagrams (classDiagram)</h2>
+      <p>
+        Class diagrams describe relationships between classes. <code>+</code> means public,
+        <code>-</code> private; generics use <code>~T~</code>. Relationship arrows:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Syntax</th><th>Relationship</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>A --|&gt; B</code></td><td>Inheritance (A extends B)</td></tr>
+          <tr><td><code>A ..|&gt; B</code></td><td>Interface implementation</td></tr>
+          <tr><td><code>A *-- B</code></td><td>Composition</td></tr>
+          <tr><td><code>A o-- B</code></td><td>Aggregation</td></tr>
+          <tr><td><code>A --&gt; B</code></td><td>Association</td></tr>
+          <tr><td><code>A ..&gt; B</code></td><td>Dependency</td></tr>
+        </tbody>
+      </table>
+      <pre><code>classDiagram
+    class RenderEngine {
+        +render(code) RenderResult
+        +polish(svg) SVG
+    }
+    class PresetSystem {
+        +List~Preset~ presets
+        +apply(id) UiConfig
+    }
+    class Exporter {
+        +exportPNG(scale) File
+        +exportSVG() File
+    }
+    RenderEngine --&gt; PresetSystem : reads config
+    RenderEngine --&gt; Exporter : outputs result</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/class-modern.svg" alt="Mermaid class diagram example: three classes with dependencies" /></div>
+        <figcaption>Classes, methods and labeled relationships</figcaption>
+      </figure>
+
+      <h2 id="er">5. ER Diagrams (erDiagram)</h2>
+      <p>
+        ER diagrams describe database entities. Cardinality syntax: <code>||</code> exactly one,
+        <code>o|</code> zero or one, <code>}o</code> zero or more, <code>}|</code> one or more:
+      </p>
+      <pre><code>erDiagram
+    USER ||--o{ ORDER : places
+    ORDER ||--|{ ORDER_ITEM : contains
+    PRODUCT ||--o{ ORDER_ITEM : "appears in"
+    USER {
+        string username
+        string email
+    }
+    ORDER {
+        int amount
+        date created_at
+    }</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/er-modern.svg" alt="Mermaid ER diagram example: users, orders and products" /></div>
+        <figcaption>The classic user—order—product three-table relationship</figcaption>
+      </figure>
+
+      <h2 id="pie">6. Pie Charts (pie)</h2>
+      <p>
+        Pie charts have the simplest syntax: <code>pie title Title</code> on the first line,
+        then one <code>"Label" : value</code> per line:
+      </p>
+      <pre><code>pie title Frontend skill mix
+    "TypeScript" : 40
+    "React" : 30
+    "CSS" : 20
+    "Tooling" : 10</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/pie-modern.svg" alt="Mermaid pie chart example: skill mix" /></div>
+        <figcaption>A four-slice skill-mix pie chart</figcaption>
+      </figure>
+
+      <h2 id="state">7. State Diagrams (stateDiagram-v2)</h2>
+      <p>
+        State diagrams capture how an object transitions between states. <code>[*]</code> marks
+        start and end; labeled <code>--&gt;</code> arrows are transitions:
+      </p>
+      <pre><code>stateDiagram-v2
+    [*] --&gt; Draft
+    Draft --&gt; In review : submit
+    In review --&gt; Published : approve
+    In review --&gt; Draft : reject
+    Published --&gt; [*]</code></pre>
+      <figure>
+        <div class="fig-frame"><img src="../../../tutorials/assets/svg-en/state-modern.svg" alt="Mermaid state diagram example: content review lifecycle" /></div>
+        <figcaption>A content-publishing state machine</figcaption>
+      </figure>
+
+      <h2 id="next">Make It Look Good</h2>
+      <p>
+        Knowing the syntax is half the job — GitHub's default rendering gives you one look:
+        square corners, default fonts, a single palette. Easy Mermaid ships 12 preset themes:
+        paste your code, click once, and export as PNG / JPG / SVG or a shareable link:
+      </p>
+      <div class="cta-box">
+        <div class="cta-text">
+          <div class="cta-title">Paste any snippet from this page</div>
+          <div class="cta-sub">No signup. Runs entirely in your browser.</div>
+        </div>
+        <a class="btn" href="../../">Open Easy Mermaid</a>
+      </div>
+      <p>
+        See all 12 themes side by side in the <a href="../mermaid-themes/">Theme Gallery</a>;
+        for deeper dives on sequence and Gantt diagrams, read the
+        <a href="../mermaid-diagram-types/">Diagram Guide</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../../">Easy Mermaid home</a>
+        <a href="../mermaid-syntax/">Syntax Cheatsheet</a>
+        <a href="../mermaid-themes/">Theme Gallery</a>
+        <a href="../mermaid-export/">Export Guide</a>
+        <a href="../mermaid-diagram-types/">Diagram Guide</a>
+        <a href="../../about/">About</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+        <a href="../../../tutorials/mermaid-syntax/">中文版</a>
+      </div>
+      <div>© 2026 Easy Mermaid · Rendered entirely in your browser — your data never leaves it</div>
+    </div>
+  </footer>
+  <script src="../../../tutorials/assets/tutorial.js"></script>
+</body>
+</html>

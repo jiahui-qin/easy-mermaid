@@ -64,7 +64,13 @@ function detectBrowserLocale(): Locale {
   return langs.some((l) => l?.toLowerCase().startsWith('zh')) ? 'zh-CN' : DEFAULT_LOCALE;
 }
 
-/** 读取 localStorage 里已保存的语言；没有则跟随浏览器语言 */
+/** /en/ 路径是英文版入口（根域名与子路径托管都兼容）；未保存过偏好时优先按路径定语言 */
+function localeFromPath(): Locale | null {
+  if (typeof window === 'undefined') return null;
+  return /(^|\/)en(\/|$)/.test(window.location.pathname) ? 'en' : null;
+}
+
+/** 读取 localStorage 里已保存的语言；没有则先看路径（/en/ → 英语），再跟随浏览器语言 */
 export function readStoredLocale(): Locale {
   if (typeof window === 'undefined') return DEFAULT_LOCALE;
   try {
@@ -73,7 +79,7 @@ export function readStoredLocale(): Locale {
   } catch {
     /* localStorage 不可用（隐私模式等），忽略 */
   }
-  return detectBrowserLocale();
+  return localeFromPath() ?? detectBrowserLocale();
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {

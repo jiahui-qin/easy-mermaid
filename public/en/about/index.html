@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>About Easy Mermaid — Why Build a Mermaid Beautifier in the Browser</title>
+  <meta
+    name="description"
+    content="Easy Mermaid is a browser-based Mermaid beautifier: 12 themes, vector zoom, PNG/JPG/SVG export and shareable links — zero backend, zero signup. This is its story."
+  />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/en/about/" />
+  <link rel="alternate" hreflang="en" href="https://mermaid.fatezero.tech/en/about/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mermaid.fatezero.tech/about/" />
+  <link rel="alternate" hreflang="x-default" href="https://mermaid.fatezero.tech/en/about/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/en/about/" />
+  <meta property="og:title" content="About Easy Mermaid" />
+  <meta
+    property="og:description"
+    content="Why build a Mermaid beautifier in the browser: 12 themes, zero backend, data that never leaves your device."
+  />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image-en.png" />
+  <meta property="og:locale" content="en_US" />
+  <link rel="stylesheet" href="../../tutorials/assets/tutorial.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">🎨 Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="../tutorials/mermaid-syntax/">Syntax Cheatsheet</a>
+        <a href="../tutorials/mermaid-themes/">Theme Gallery</a>
+        <a href="../tutorials/mermaid-export/">Export Guide</a>
+        <a href="../tutorials/mermaid-diagram-types/">Diagram Guide</a>
+        <a href="../about/" aria-current="page">About</a>
+      </nav>
+      <a class="nav-cta" href="../">Open the app</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb">
+      <a href="../">Home</a><span class="sep">›</span><span>About</span>
+    </nav>
+
+    <article>
+      <h1>About Easy Mermaid</h1>
+      <p class="lead">
+        Easy Mermaid is a Mermaid beautifier that runs entirely in your browser:
+        paste code, pick a theme, export. No account, no server, no uploads —
+        your code never leaves your browser.
+      </p>
+
+      <h2>Why this tool exists</h2>
+      <p>
+        Mermaid made “diagrams as text” real, and native support in GitHub, Obsidian and Notion
+        put it everywhere. But the default rendering has one face: lilac boxes, default fonts,
+        fixed spacing. Pasting it into a design doc, a tech proposal or a slide deck always
+        feels one step short — “technically correct, visually mediocre”.
+      </p>
+      <p>
+        Existing options are either local CLI tools or heavyweight online editors.
+        Easy Mermaid takes the middle path: <strong>open it and it works, one click and it
+        looks good, export and walk away</strong>.
+      </p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>12 curated themes</strong> — from Notion-style cards to Tokyo Night, Dracula and Cyberpunk; one of them fits your document</li>
+        <li><strong>Vector zoom that stays sharp</strong> — zoom resizes the SVG itself, so text is still crisp at 800%</li>
+        <li><strong>Exports without surprises</strong> — PNG (1x–4x) / JPG / SVG; multi-line labels re-laid-out by visual line; no canvas tainting</li>
+        <li><strong>Share via link</strong> — the whole diagram is compressed into the URL; whoever opens your link sees your exact configuration</li>
+        <li><strong>Bilingual UI</strong> — follows your browser language; switch anytime from the top bar</li>
+      </ul>
+
+      <h2>Technical commitments</h2>
+      <p>
+        A pure static site (Vite + React + TypeScript); all rendering happens in your browser.
+        We collect nothing you draw and store no user data; share links exist only in the URL
+        you send. See the <a href="../privacy/">privacy policy</a> for details.
+      </p>
+
+      <h2>Get in touch</h2>
+      <p>
+        Ideas, bug reports, collaboration? Email
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>,
+        or open an issue / PR on the
+        <a href="https://github.com/jiahui-qin/easy-mermaid" target="_blank" rel="noopener">GitHub repository</a> —
+        adding a theme or a language is a great first contribution.
+      </p>
+
+      <div class="cta-box">
+        <div class="cta-text">
+          <div class="cta-title">Just try it</div>
+          <div class="cta-sub">Paste your first Mermaid snippet</div>
+        </div>
+        <a class="btn" href="../">Open Easy Mermaid</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../">Easy Mermaid home</a>
+        <a href="../tutorials/mermaid-syntax/">Syntax Cheatsheet</a>
+        <a href="../tutorials/mermaid-themes/">Theme Gallery</a>
+        <a href="../tutorials/mermaid-export/">Export Guide</a>
+        <a href="../tutorials/mermaid-diagram-types/">Diagram Guide</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+        <a href="../../about/">中文版</a>
+      </div>
+      <div>© 2026 Easy Mermaid · Rendered entirely in your browser — your data never leaves it</div>
+    </div>
+  </footer>
+</body>
+</html>
