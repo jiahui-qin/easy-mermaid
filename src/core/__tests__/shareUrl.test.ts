@@ -114,6 +114,19 @@ describe('decodeState cfg 白名单（恶意 hash 防御）', () => {
     expect(cfg.extraThemeVariables.evilArray).toBeUndefined();
   });
 
+  it('Whiteboard 点阵和笔触可分享，非法值安全回退', async () => {
+    const cfg = await roundtripCfg({ backgroundPattern: 'dots', handDrawnStrokeWidth: 1.8 });
+    expect(cfg.backgroundPattern).toBe('dots');
+    expect(cfg.handDrawnStrokeWidth).toBe(1.8);
+
+    const fallback = await roundtripCfg({
+      backgroundPattern: '<svg onload="alert(1)">',
+      handDrawnStrokeWidth: 100,
+    });
+    expect(fallback.backgroundPattern).toBe('none');
+    expect(fallback.handDrawnStrokeWidth).toBe(1.3);
+  });
+
   it('cfg 整体不是对象时回退完整默认配置', async () => {
     const cfg = await roundtripCfg('evil-string-cfg');
     expect(cfg.preset).toBe(defaultState.cfg.preset);

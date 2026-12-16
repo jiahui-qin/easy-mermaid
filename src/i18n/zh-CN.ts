@@ -210,5 +210,9 @@ export const zhCN: TranslationTree = {
       name: 'Solarized Light',
       desc: '经典浅色护眼色板：米黄纸底 + 蓝灰强调',
     },
+    whiteboard: {
+      name: '手绘白板',
+      desc: '深灰手绘线条 + 白色节点 + 浅彩分组，配轻点阵画布',
+    },
   },
 };

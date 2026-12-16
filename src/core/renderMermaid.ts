@@ -74,15 +74,24 @@ function polishSvg(svg: string, cfg: UiConfig): string {
   const halo = dark ? 'rgba(9,11,22,0.85)' : 'rgba(255,255,255,0.92)';
   const shadow = dark ? 'rgba(0,0,0,0.35)' : 'rgba(15,23,42,0.07)';
   const clusterLabel = cfg.clusterLabelColor ?? (dark ? '#cbd5e1' : '#475569');
+  const inkWidth = Math.max(0.5, Math.min(4, cfg.handDrawnStrokeWidth));
+  const handDrawnCss = cfg.look === 'handDrawn'
+    ? '.rough-node .basic.label-container > path:last-child,.cluster > g > path:last-child,.flowchart-link:not(.edge-thickness-invisible){stroke-width:' + inkWidth + 'px !important;}'
+    : '';
   const css =
     '.edgePath .path,.flowchart-link{stroke-linecap:round;stroke-linejoin:round;}' +
     '.edgeLabel p{text-shadow:0 0 3px ' + halo + ',0 0 3px ' + halo + ';}' +
     '.cluster-label span{color:' + clusterLabel + ' !important;}' +
     '.cluster text{fill:' + clusterLabel + ' !important;}' +
     '.node > :is(rect,polygon,circle,ellipse,path):not([filter]){filter:drop-shadow(0 1px 1.5px ' + shadow + ');}' +
-    (cfg.svgCss ?? '');
+    (cfg.svgCss ?? '') +
+    handDrawnCss;
 
-  let out = svg.replace(/<svg([^>]*)>/, `<svg$1><style>${css}</style>`);
+  const paper = cfg.backgroundPattern === 'dots'
+    ? '<defs><pattern id="bm-dot-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.65" fill="#cbd5e1" opacity="0.75"/></pattern></defs>' +
+      '<rect x="0" y="0" width="100%" height="100%" fill="url(#bm-dot-grid)" pointer-events="none"/>'
+    : '';
+  let out = svg.replace(/<svg([^>]*)>/, `<svg$1>${paper}<style>${css}</style>`);
 
   const r = Math.max(0, Math.round(cfg.radius ?? 0));
   if (r > 0) {
@@ -99,6 +108,9 @@ function polishSvg(svg: string, cfg: UiConfig): string {
   }
   return out;
 }
+
+/** 仅用于验证 SVG 装饰与背景不会依赖 DOM 或浏览器截图。 */
+export const _testables = { polishSvg };
 
 /**
  * 把源码首行的图类型 + 方向声明改写成 cfg.direction 指定的方向。

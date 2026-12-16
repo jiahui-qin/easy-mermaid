@@ -22,7 +22,12 @@ export default function ConfigPanel({ cfg, onChange }: Props) {
 
   const selectPreset = (id: string) => {
     const preset = getPreset(id);
-    onChange({ ...cfg, ...preset.cfg });
+    onChange({
+      ...cfg,
+      backgroundPattern: defaultUiConfig.backgroundPattern,
+      handDrawnStrokeWidth: defaultUiConfig.handDrawnStrokeWidth,
+      ...preset.cfg,
+    });
   };
 
   const applyAdvanced = (text: string) => {

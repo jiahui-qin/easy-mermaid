@@ -21,6 +21,10 @@ export interface UiConfig {
   primaryBorderColor: string;
   lineColor: string;
   clusterBkg: string;
+  /** 直接写入 SVG 的安全背景图案，导出时同样保留 */
+  backgroundPattern: 'none' | 'dots';
+  /** handDrawn 节点外框与可见连线宽度（px），不是 Sketch 内部 roughness */
+  handDrawnStrokeWidth: number;
   autoAlignSubgraphs: boolean;
   /** 图表明暗：决定 mermaid 润色层光晕配色与导出默认背景，**不影响界面明暗**（界面明暗是独立本地偏好，见 App.tsx 的 uiTheme） */
   theme: 'light' | 'dark';

@@ -2,7 +2,7 @@
 
 # 🎨 Easy Mermaid
 
-**浏览器里的 Mermaid 美化器 —— 12 套预设、矢量缩放、PNG/JPG/SVG 导出、可分享链接，零后端。**
+**浏览器里的 Mermaid 美化器 —— 13 套预设、矢量缩放、PNG/JPG/SVG 导出、可分享链接，零后端。**
 
 [在线体验](https://mermaid.fatezero.tech) · [问题反馈](https://github.com/jiahui-qin/easy-mermaid/issues) · [联系邮箱](mailto:me@fatezero.tech) · [English](./README.md)
 
@@ -25,7 +25,7 @@ Mermaid 画出来的图**技术上正确，视觉上平庸**。GitHub 原生渲�
 
 **Easy Mermaid** 让 Mermaid 变成你真正愿意贴进 README、设计文档和幻灯片的图：
 
-- **12 套精选预设** —— 从 Notion 卡片风到 Tokyo Night、Dracula、赛博朋克霓虹
+- **13 套精选预设** —— 从 Notion 卡片风到 Tokyo Night、Dracula、赛博朋克霓虹
 - **放大不糊的矢量缩放** —— 缩放改的是 SVG 元素自身的尺寸，放到 800% 文字依然锐利
 - **导出不翻车** —— PNG / JPG / SVG，多行标签按**视觉行**拆分，画布不被污染
 - **链接即分享** —— 整张图压缩进 URL hash，无服务端、无数据库、无账号
@@ -49,12 +49,14 @@ Mermaid 画出来的图**技术上正确，视觉上平庸**。GitHub 原生渲�
 | ![Catppuccin](screenshots/preset-catppuccin.png) | ![Nord](screenshots/preset-nord.png) |
 | **Dracula** — 经典紫暗色主题 | **Solarized Light** — 经典浅色护眼色板 |
 | ![Dracula](screenshots/preset-dracula.png) | ![Solarized Light](screenshots/preset-solarized-light.png) |
+| **手绘白板** — 冷白点阵 + 深灰手绘线条 + 浅彩分组 | |
+| ![手绘白板](screenshots/preset-whiteboard.png) | |
 
 ## ✨ 功能
 
 | | 功能 | 说明 |
 |---|---|---|
-| 🎨 | **12 套风格预设** | 现代 · GitHub · 经典 · 暗色 · 手绘风 · 动漫风 · 赛博朋克 · Tokyo Night · Catppuccin · Nord · Dracula · Solarized Light |
+| 🎨 | **13 套风格预设** | 现代 · GitHub · 经典 · 暗色 · 手绘风 · 动漫风 · 赛博朋克 · Tokyo Night · Catppuccin · Nord · Dracula · Solarized Light · 手绘白板 |
 | ✏️ | **实时编辑** | CodeMirror 6 + Mermaid 语法高亮，300ms 防抖渲染，错误行高亮 |
 | 🖌️ | **真·手绘模式** | `look: 'handDrawn'` 用 rough.js 真抖动，不是换字体的假手绘 |
 | 🎚️ | **全可配置** | ELK / Dagre · 连线样式 · 方向 · 间距 · 字体 · 配色 · 节点圆角 · 原始 `themeVariables` JSON |
@@ -127,7 +129,7 @@ src/
 │   ├── TopBar.tsx              # 分享链接 / 主题切换 / 语言切换 / 导出
 │   └── ExportDialog.tsx        # 格式 / 分辨率 / 背景 / 文件名
 └── core/
-    ├── presets.ts              # 12 套预设定义（配色、字体、布局、extraThemeVariables）
+    ├── presets.ts              # 13 套预设定义（配色、字体、布局、extraThemeVariables）
     ├── injectInit.ts           # UiConfig → mermaid init 指令（base / default 两条路径）
     ├── renderMermaid.ts        # mermaid.render 封装 + 方向改写 + 润色层
     ├── autoAlign.ts            # 独立子图自动对齐（~~~ 隐形边）
@@ -154,6 +156,7 @@ src/
 | Nord | base | ELK | linear | `#3b4252` | `#88c0d0` | `#4c566a` | `#2e3440` | dark | 北欧极简冷蓝灰 |
 | Dracula | base | Dagre | basis | `#44475a` | `#bd93f9` | `#6272a4` | `#282a36` | dark | 经典紫暗色主题 |
 | Solarized Light | base | Dagre | basis | `#eee8d5` | `#268bd2` | `#93a1a1` | `#fdf6e3` | light | 经典浅色护眼色板 |
+| 手绘白板 | base | Dagre（handDrawn） | linear | `#ffffff` | `#1f2937` | `#1f2937` | `#faf5ff` | light | 冷白点阵 + 浅彩手绘白板 |
 
 表中的「图表明暗」决定**图**的明暗（润色层光晕 + 导出默认背景），与**界面**明暗无关 —— 界面明暗是独立的本地偏好，切预设不影响它。
 
@@ -299,7 +302,7 @@ transform 缩放的是**已经栅格化好的位图**。SVG 元素被容器压�
 
 ### 字体栈消毒（injectInit.ts）
 
-mermaid 的 `%%{init}%%` 指令会消毒 themeVariables 的值：**只有 `/^[\d "#%(),.;A-Za-z]+$/` 内的字符能存活，其余一律清空成 `""`**。连字符 `-` 不在白名单里，于是 `sans-serif` / `monospace` / `system-ui` 这些 generic family 会让整条字体栈被静默清空、回落 mermaid 默认字体 —— 12 个预设里 10 个的字体栈以这些 family 结尾，全部中招（表现为"改了字体没反应"）。
+mermaid 的 `%%{init}%%` 指令会消毒 themeVariables 的值：**只有 `/^[\d "#%(),.;A-Za-z]+$/` 内的字符能存活，其余一律清空成 `""`**。连字符 `-` 不在白名单里，于是 `sans-serif` / `monospace` / `system-ui` 这些 generic family 会让整条字体栈被静默清空、回落 mermaid 默认字体 —— 最初的 12 个预设里，有 10 个的字体栈以这些 family 结尾，全部中招（表现为"改了字体没反应"）。
 
 `sanitizeFontStack()` 按逗号拆条、丢弃含白名单外字符的条目再注入；浏览器对缺失的 generic family 有隐式回退，视觉效果与显式写 `sans-serif` 基本一致。GitHub 字体栈里的 `-apple-system` 同理换成等价的 `BlinkMacSystemFont`。
 

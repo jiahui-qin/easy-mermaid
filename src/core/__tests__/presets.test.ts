@@ -5,8 +5,8 @@ import { en } from '../../i18n/en';
 import { zhCN } from '../../i18n/zh-CN';
 
 describe('presets 完整性', () => {
-  it('共 12 个预设且 id 唯一', () => {
-    expect(presets).toHaveLength(12);
+  it('共 13 个预设且 id 唯一', () => {
+    expect(presets).toHaveLength(13);
     const ids = presets.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
@@ -48,6 +48,18 @@ describe('presets 完整性', () => {
     for (const p of presets) {
       expect(p.cfg.preset).toBe(p.id);
     }
+  });
+
+  it('whiteboard 使用中文无衬线字体和 Mermaid 原生手绘渲染', () => {
+    expect(getPreset('whiteboard').cfg).toMatchObject({
+      preset: 'whiteboard',
+      look: 'handDrawn',
+      theme: 'light',
+      backgroundPattern: 'dots',
+      handDrawnStrokeWidth: 1.8,
+      fontFamily: expect.stringContaining('Microsoft YaHei'),
+      extraThemeVariables: expect.objectContaining({ background: 'transparent' }),
+    });
   });
 
   it('getPreset 未知 id 回退到 modern', () => {

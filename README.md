@@ -2,7 +2,7 @@
 
 # 🎨 Easy Mermaid
 
-**A browser-based Mermaid beautifier — 12 presets, vector zoom, PNG/JPG/SVG export, shareable links, and zero backend.**
+**A browser-based Mermaid beautifier — 13 presets, vector zoom, PNG/JPG/SVG export, shareable links, and zero backend.**
 
 [Live Demo](https://mermaid.fatezero.tech) · [Report Issues](https://github.com/jiahui-qin/easy-mermaid/issues) · [Contact](mailto:me@fatezero.tech) · [中文文档](./README.zh-CN.md)
 
@@ -25,7 +25,7 @@ Mermaid renders diagrams that are *technically* correct but *visually* mediocre.
 
 **Easy Mermaid** turns Mermaid into something you actually want to paste into a README, a design doc, or a slide deck:
 
-- **12 curated presets** — from Notion-style cards to Tokyo Night, Dracula, and Cyberpunk neon
+- **13 curated presets** — from Notion-style cards to Tokyo Night, Dracula, and Cyberpunk neon
 - **Vector zoom that stays sharp** — zoom changes the SVG element's own size, so text renders crisply at 800%
 - **Export without surprises** — PNG / JPG / SVG, multi-line labels split by *visual* line, no canvas tainting
 - **Share via URL** — the whole diagram is compressed into the hash; no server, no database, no account
@@ -49,12 +49,14 @@ All screenshots below are the **same diagram** (the app's own architecture, the 
 | ![Catppuccin](screenshots/preset-catppuccin.png) | ![Nord](screenshots/preset-nord.png) |
 | **Dracula** — classic purple dark theme | **Solarized Light** — classic light eye-friendly palette |
 | ![Dracula](screenshots/preset-dracula.png) | ![Solarized Light](screenshots/preset-solarized-light.png) |
+| **Whiteboard** — cool dotted canvas, dark rough ink and pastel groups | |
+| ![Whiteboard](screenshots/preset-whiteboard.png) | |
 
 ## ✨ Features
 
 | | Feature | Notes |
 |---|---|---|
-| 🎨 | **12 style presets** | Modern · GitHub · Classic · Dark · Sketch · Anime · Cyberpunk · Tokyo Night · Catppuccin · Nord · Dracula · Solarized Light |
+| 🎨 | **13 style presets** | Modern · GitHub · Classic · Dark · Sketch · Anime · Cyberpunk · Tokyo Night · Catppuccin · Nord · Dracula · Solarized Light · Whiteboard |
 | ✏️ | **Live editing** | CodeMirror 6 with Mermaid syntax highlighting, 300 ms debounce, error-line highlighting |
 | 🖌️ | **True hand-drawn mode** | `look: 'handDrawn'` — real rough.js jitter, not a cursive font pretending |
 | 🎚️ | **Fully configurable** | ELK / Dagre · edge style · direction · spacing · fonts · colors · corner radius · raw `themeVariables` JSON |
@@ -127,7 +129,7 @@ src/
 │   ├── TopBar.tsx              # Share link / theme toggle / language switcher / export
 │   └── ExportDialog.tsx        # Format / resolution / background / filename
 └── core/
-    ├── presets.ts              # 12 preset definitions (colors, fonts, layout, extraThemeVariables)
+    ├── presets.ts              # 13 preset definitions (colors, fonts, layout, extraThemeVariables)
     ├── injectInit.ts           # UiConfig → mermaid init directive (base / default paths)
     ├── renderMermaid.ts        # mermaid.render wrapper + direction rewrite + polish layer
     ├── autoAlign.ts            # Standalone subgraph auto-alignment (~~~ invisible edges)
@@ -154,6 +156,7 @@ Each preset's `cfg` is a `Partial<UiConfig>` that only overrides what it needs. 
 | Nord | base | ELK | orthogonal | `#3b4252` | `#88c0d0` | `#4c566a` | `#2e3440` | dark | Nordic minimal |
 | Dracula | base | Dagre | bezier | `#44475a` | `#bd93f9` | `#6272a4` | `#282a36` | dark | Classic purple dark theme |
 | Solarized Light | base | Dagre | bezier | `#eee8d5` | `#268bd2` | `#93a1a1` | `#fdf6e3` | light | Classic light palette |
+| Whiteboard | base | Dagre *(handDrawn)* | orthogonal | `#ffffff` | `#1f2937` | `#1f2937` | `#faf5ff` | light | Cool dotted Excalidraw-style whiteboard |
 
 The "Chart theme" column is the **diagram's** light/dark mode (it drives the polish-layer halos and the export background). The **interface** light/dark switch is an independent local preference — switching presets never changes it.
 
@@ -299,7 +302,7 @@ Injected `<style>` and shape attributes survive SVG serialization, so **the poli
 
 ### Font-stack sanitization (`injectInit.ts`)
 
-Mermaid sanitizes `themeVariables` in its `%%{init}%%` directive: **only characters matching `/^[\d "#%(),.;A-Za-z]+$/` survive**; everything else is silently cleared to `""`. The hyphen is *not* in that whitelist, so `sans-serif` / `monospace` / `system-ui` cause the entire font stack to be wiped and Mermaid falls back to its default font. 10 of the 12 presets ended their font stack with one of those generic families — all silently broken ("I changed the font and nothing happened").
+Mermaid sanitizes `themeVariables` in its `%%{init}%%` directive: **only characters matching `/^[\d "#%(),.;A-Za-z]+$/` survive**; everything else is silently cleared to `""`. The hyphen is *not* in that whitelist, so `sans-serif` / `monospace` / `system-ui` cause the entire font stack to be wiped and Mermaid falls back to its default font. 10 of the original 12 presets ended their font stack with one of those generic families — all silently broken ("I changed the font and nothing happened").
 
 `sanitizeFontStack()` splits the stack on commas, drops entries containing characters outside the whitelist, then injects the rest. Browsers implicitly fall back for missing generic families, so the visual result matches writing `sans-serif` explicitly. `-apple-system` in the GitHub stack is replaced by the equivalent `BlinkMacSystemFont`.
 

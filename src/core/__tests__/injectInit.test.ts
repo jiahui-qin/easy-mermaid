@@ -60,12 +60,13 @@ describe('buildMermaidConfig', () => {
     expect(conf.themeVariables.primaryColor).toBe('# overridden');
   });
 
-  it('look 透传到 flowchart（handDrawn 手绘模式）', () => {
+  it('look 透传到 Mermaid 根级配置（flowchart.look 不会真正启用手绘）', () => {
     const conf = buildMermaidConfig({ ...cfg(), look: 'handDrawn' }) as Record<
       string,
       any
     >;
-    expect(conf.flowchart.look).toBe('handDrawn');
+    expect(conf.look).toBe('handDrawn');
+    expect(conf.flowchart.look).toBeUndefined();
   });
 
   it('暗色主题换 primaryTextColor / clusterBorder', () => {

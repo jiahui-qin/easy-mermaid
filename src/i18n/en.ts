@@ -8,7 +8,7 @@
  * 少一个 key 或多一个 key 都会在编译期报错（TS 的对象字面量多余属性检查）。
  */
 
-/** 12 个预设的展示名与描述（默认英语） */
+/** 13 个预设的展示名与描述（默认英语） */
 export const en = {
   app: {
     title: 'Beauty Mermaid',
@@ -214,6 +214,10 @@ export const en = {
     'solarized-light': {
       name: 'Solarized Light',
       desc: 'Classic light palette: warm paper ground + muted blue accents',
+    },
+    whiteboard: {
+      name: 'Whiteboard',
+      desc: 'Rough hand-drawn ink, white nodes, soft pastel groups and a subtle dotted canvas',
     },
   },
 };

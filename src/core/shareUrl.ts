@@ -41,6 +41,7 @@ const ENUM_VALUES = {
   curve: ['basis', 'linear', 'stepBefore', 'cardinal', 'monotoneX', 'bumpX'],
   direction: ['TB', 'LR', 'BT', 'RL'],
   theme: ['light', 'dark'],
+  backgroundPattern: ['none', 'dots'],
 } as const;
 
 type CfgKey = keyof UiConfig;
@@ -65,6 +66,9 @@ function sanitizeCfg(raw: unknown): UiConfig {
       }
     } else if (key === 'autoAlignSubgraphs') {
       if (typeof v === 'boolean') out.autoAlignSubgraphs = v;
+    } else if (key === 'handDrawnStrokeWidth') {
+      const n = num(v);
+      if (n !== null && n >= 0.5 && n <= 4) out.handDrawnStrokeWidth = n;
     } else if (
       key === 'nodeSpacing' || key === 'rankSpacing' || key === 'padding' ||
       key === 'radius' || key === 'fontSize'

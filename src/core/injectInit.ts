@@ -31,7 +31,6 @@ export const _testables = { sanitizeFontStack };
 export function buildMermaidConfig(cfg: UiConfig): Record<string, unknown> {
   const flowchart: Record<string, unknown> = {
     defaultRenderer: cfg.renderer,
-    look: cfg.look,
     curve: cfg.curve,
     nodeSpacing: cfg.nodeSpacing,
     rankSpacing: cfg.rankSpacing,
@@ -42,6 +41,7 @@ export function buildMermaidConfig(cfg: UiConfig): Record<string, unknown> {
   if (cfg.mermaidTheme === 'default') {
     return {
       startOnLoad: false,
+      look: cfg.look,
       theme: 'default',
       flowchart,
     };
@@ -63,6 +63,7 @@ export function buildMermaidConfig(cfg: UiConfig): Record<string, unknown> {
 
   return {
     startOnLoad: false,
+    look: cfg.look,
     theme: 'base',
     themeVariables,
     flowchart,

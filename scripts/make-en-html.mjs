@@ -29,9 +29,9 @@ const EN_JSONLD = `  <script type="application/ld+json">
       "operatingSystem": "Any",
       "inLanguage": "en",
       "isAccessibleForFree": true,
-      "description": "A browser-based Mermaid beautifier: 12 curated themes, vector zoom, PNG/JPG/SVG export and shareable links. Zero backend, no signup.",
+      "description": "A browser-based Mermaid beautifier: 13 curated themes, vector zoom, PNG/JPG/SVG export and shareable links. Zero backend, no signup.",
       "featureList": [
-        "12 curated Mermaid themes",
+        "13 curated Mermaid themes",
         "Vector zoom that stays sharp",
         "Export to PNG / JPG / SVG",
         "Share via link, no server involved"
@@ -53,13 +53,13 @@ html = replaceOnce(html, /<html lang="zh-CN">/, '<html lang="en">', 'html lang')
 html = replaceOnce(
   html,
   /<title>[\s\S]*?<\/title>/,
-  '<title>Mermaid Beautifier — 12 Themes, One Click. Export PNG/SVG Online | Easy Mermaid</title>',
+  '<title>Mermaid Beautifier — 13 Themes, One Click. Export PNG/SVG Online | Easy Mermaid</title>',
   'title'
 );
 html = replaceOnce(
   html,
   /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
-  '<meta\n      name="description"\n      content="Easy Mermaid is a browser-based Mermaid beautifier: 12 curated themes, vector zoom, PNG/JPG/SVG export and shareable links. Free, no signup — your diagrams never leave your browser."\n    />',
+  '<meta\n      name="description"\n      content="Easy Mermaid is a browser-based Mermaid beautifier: 13 curated themes, vector zoom, PNG/JPG/SVG export and shareable links. Free, no signup — your diagrams never leave your browser."\n    />',
   'meta description'
 );
 html = replaceOnce(
@@ -77,13 +77,13 @@ html = replaceOnce(
 html = replaceOnce(
   html,
   /<meta property="og:title" content="[^"]*" \/>/,
-  '<meta property="og:title" content="Mermaid Beautifier — 12 Themes, One Click. Export PNG/SVG Online" />',
+  '<meta property="og:title" content="Mermaid Beautifier — 13 Themes, One Click. Export PNG/SVG Online" />',
   'og:title'
 );
 html = replaceOnce(
   html,
   /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
-  '<meta\n      property="og:description"\n      content="A browser-based Mermaid beautifier: 12 themes, vector zoom, PNG/JPG/SVG export, shareable links. Zero backend, no signup."\n    />',
+  '<meta\n      property="og:description"\n      content="A browser-based Mermaid beautifier: 13 themes, vector zoom, PNG/JPG/SVG export, shareable links. Zero backend, no signup."\n    />',
   'og:description'
 );
 html = replaceOnce(
@@ -107,7 +107,7 @@ html = replaceOnce(
 html = replaceOnce(
   html,
   /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
-  '<meta\n      name="twitter:description"\n      content="12 Mermaid themes, one click. Export PNG/JPG/SVG online, share via link."\n    />',
+  '<meta\n      name="twitter:description"\n      content="13 Mermaid themes, one click. Export PNG/JPG/SVG online, share via link."\n    />',
   'twitter:description'
 );
 html = replaceOnce(
