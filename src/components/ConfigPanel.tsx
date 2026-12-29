@@ -104,31 +104,29 @@ export default function ConfigPanel({ cfg, onChange }: Props) {
                 aria-pressed={active}
                 onClick={() => onChange(resolvePresetCfg(p.id))}
               >
-                <div className="preset-head">
-                  <div className="name">{t(p.nameKey)}</div>
-                  <div className="swatches" aria-hidden="true">
-                    <span
-                      className="dot"
-                      style={{
-                        background: p.cfg.primaryColor ?? defaultUiConfig.primaryColor,
-                        borderColor:
-                          p.cfg.primaryBorderColor ?? defaultUiConfig.primaryBorderColor,
-                      }}
-                    />
-                    <span
-                      className="dot"
-                      style={{
-                        background: p.cfg.clusterBkg ?? defaultUiConfig.clusterBkg,
-                        borderColor: swatchClusterBorder(p),
-                      }}
-                    />
-                    <span
-                      className="dot dot-line"
-                      style={{ background: p.cfg.lineColor ?? defaultUiConfig.lineColor }}
-                    />
-                  </div>
-                </div>
+                <div className="name">{t(p.nameKey)}</div>
                 <div className="desc">{t(p.descKey)}</div>
+                <div className="swatches" aria-hidden="true">
+                  <span
+                    className="dot"
+                    style={{
+                      background: p.cfg.primaryColor ?? defaultUiConfig.primaryColor,
+                      borderColor:
+                        p.cfg.primaryBorderColor ?? defaultUiConfig.primaryBorderColor,
+                    }}
+                  />
+                  <span
+                    className="dot"
+                    style={{
+                      background: p.cfg.clusterBkg ?? defaultUiConfig.clusterBkg,
+                      borderColor: swatchClusterBorder(p),
+                    }}
+                  />
+                  <span
+                    className="dot dot-line"
+                    style={{ background: p.cfg.lineColor ?? defaultUiConfig.lineColor }}
+                  />
+                </div>
               </button>
             );
           })}

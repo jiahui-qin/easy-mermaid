@@ -46,9 +46,10 @@ describe('预设可读性门槛（WCAG 对比度）', () => {
         stringVar(extra, 'background') && stringVar(extra, 'background') !== 'transparent'
           ? (stringVar(extra, 'background') as string)
           : '#ffffff';
+      // mermaid 流程图把节点/连线标签文字绑定在 primaryTextColor 上（不是 nodeTextColor）
       const nodeText = native
         ? '#333333'
-        : stringVar(extra, 'nodeTextColor') ?? stringVar(extra, 'textColor') ?? '#000000';
+        : stringVar(extra, 'primaryTextColor') ?? stringVar(extra, 'nodeTextColor') ?? '#000000';
       expect(
         contrast(nodeText, cfg.primaryColor),
         p.id + ' 节点文字对节点填充对比不足'

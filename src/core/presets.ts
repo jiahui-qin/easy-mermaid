@@ -126,7 +126,7 @@ export const presets: Preset[] = [
         clusterBorder: '#c5d0e1',
         textColor: '#1e293b',
         nodeTextColor: '#1e293b',
-        primaryTextColor: '#2563eb',
+        primaryTextColor: '#1e293b',
         background: '#ffffff',
         ...diagramAux({
           bg: '#ffffff',
@@ -176,7 +176,7 @@ export const presets: Preset[] = [
         clusterBorder: '#d0d7de',
         textColor: '#1f2328',
         nodeTextColor: '#1f2328',
-        primaryTextColor: '#0969da',
+        primaryTextColor: '#1f2328',
         background: '#ffffff',
         ...diagramAux({
           bg: '#ffffff',
@@ -252,7 +252,7 @@ export const presets: Preset[] = [
         clusterBorder: '#3c3c3c',
         textColor: '#cccccc',
         nodeTextColor: '#cccccc',
-        primaryTextColor: '#9cdcfe',
+        primaryTextColor: '#cccccc',
         background: '#1e1e1e',
         ...diagramAux({
           bg: '#1e1e1e',
@@ -302,7 +302,7 @@ export const presets: Preset[] = [
         clusterBorder: '#d4a574',
         textColor: '#4e342e',
         nodeTextColor: '#4e342e',
-        primaryTextColor: '#6d4c41',
+        primaryTextColor: '#4e342e',
         background: '#fffdf5',
         ...diagramAux({
           bg: '#fffdf5',
@@ -355,7 +355,7 @@ export const presets: Preset[] = [
         clusterBorder: '#f29bbd',
         textColor: '#880e4f',
         nodeTextColor: '#880e4f',
-        primaryTextColor: '#c2185b',
+        primaryTextColor: '#880e4f',
         background: '#fffafc',
         ...diagramAux({
           bg: '#fffafc',
@@ -409,7 +409,7 @@ export const presets: Preset[] = [
         clusterBorder: '#7b2cbf',
         textColor: '#e0aaff',
         nodeTextColor: '#e0aaff',
-        primaryTextColor: '#00f5ff',
+        primaryTextColor: '#e0aaff',
         background: '#0a0118',
         ...diagramAux({
           bg: '#0a0118',
@@ -458,7 +458,7 @@ export const presets: Preset[] = [
         clusterBorder: '#414868',
         textColor: '#c0caf5',
         nodeTextColor: '#c0caf5',
-        primaryTextColor: '#7aa2f7',
+        primaryTextColor: '#c0caf5',
         background: '#1a1b26',
         ...diagramAux({
           bg: '#1a1b26',
@@ -507,7 +507,7 @@ export const presets: Preset[] = [
         clusterBorder: '#45475a',
         textColor: '#cdd6f4',
         nodeTextColor: '#cdd6f4',
-        primaryTextColor: '#cba6f7',
+        primaryTextColor: '#cdd6f4',
         background: '#1e1e2e',
         ...diagramAux({
           bg: '#1e1e2e',
@@ -556,7 +556,7 @@ export const presets: Preset[] = [
         clusterBorder: '#434c5e',
         textColor: '#d8dee9',
         nodeTextColor: '#d8dee9',
-        primaryTextColor: '#88c0d0',
+        primaryTextColor: '#d8dee9',
         background: '#272c36',
         ...diagramAux({
           bg: '#272c36',
@@ -605,7 +605,7 @@ export const presets: Preset[] = [
         clusterBorder: '#44475a',
         textColor: '#f8f8f2',
         nodeTextColor: '#f8f8f2',
-        primaryTextColor: '#bd93f9',
+        primaryTextColor: '#f8f8f2',
         background: '#282a36',
         ...diagramAux({
           bg: '#282a36',
@@ -654,7 +654,7 @@ export const presets: Preset[] = [
         clusterBorder: '#839496',
         textColor: '#586e75',
         nodeTextColor: '#586e75',
-        primaryTextColor: '#268bd2',
+        primaryTextColor: '#586e75',
         background: '#fdf6e3',
         ...diagramAux({
           bg: '#fdf6e3',
@@ -705,7 +705,7 @@ export const presets: Preset[] = [
         clusterBorder: '#d8c8f0',
         textColor: '#1f2937',
         nodeTextColor: '#1f2937',
-        primaryTextColor: '#111827',
+        primaryTextColor: '#1f2937',
         background: 'transparent',
         ...diagramAux({
           bg: '#ffffff',

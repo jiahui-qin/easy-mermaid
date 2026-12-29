@@ -75,6 +75,8 @@ export function buildMermaidConfig(cfg: UiConfig): Record<string, unknown> {
     themeVariables.nodeTextColor,
     pickString(themeVariables.textColor, dark ? '#e2e8f0' : '#334155')
   );
+  // 注意：当前 mermaid 流程图的节点/连线标签实际取 primaryTextColor（不是 nodeTextColor），
+  // 预设把该键设为正文色；nodeTextColor / textColor 同时保持一致，供其他图型与派生使用。
   const accent = pickString(themeVariables.primaryTextColor, cfg.primaryBorderColor);
 
   // 跨图表兜底：时序 / 状态 / 类图 / 甘特图都从同一组基础色派生；
