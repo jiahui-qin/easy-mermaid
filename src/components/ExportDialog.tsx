@@ -201,8 +201,10 @@ function ensureExt(name: string, ext: string) {
 
 /** 去掉各平台文件名里的非法字符与首尾空白/句点，避免下载失败或异常文件名 */
 function sanitizeFilename(name: string): string {
-  const cleaned = name
-    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-')
+  const cleaned = Array.from(name)
+    .filter((ch) => ch.charCodeAt(0) >= 32)
+    .join('')
+    .replace(/[\\/:*?"<>|]/g, '-')
     .replace(/^[. ]+|[. ]+$/g, '')
     .slice(0, 120);
   return cleaned || 'mermaid';
