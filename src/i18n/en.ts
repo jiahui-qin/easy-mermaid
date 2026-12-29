@@ -11,7 +11,7 @@
 /** 13 个预设的展示名与描述（默认英语） */
 export const en = {
   app: {
-    title: 'Beauty Mermaid',
+    title: 'Easy Mermaid',
     tagline: 'Beautify Mermaid diagrams right in your browser',
     langLabel: 'Language',
     langZh: '中文',
@@ -22,6 +22,8 @@ export const en = {
     currentPreset: 'Preset: {preset} · {engine}',
     handDrawn: 'hand-drawn',
     tutorials: 'Tutorials',
+    sample: 'Example',
+    sampleTitle: 'Restore the default example (Ctrl+Z to undo)',
     share: 'Share link',
     copied: 'Copied ✓',
     themeDark: '🌙 Dark',
@@ -37,11 +39,12 @@ export const en = {
   preview: {
     rendering: 'Rendering…',
     errorAtLine: 'Line {line}: {message}',
-    empty: 'Nothing to display.',
+    empty: 'Type Mermaid on the left to see the preview.',
   },
 
   viewer: {
     badgeTitle: 'Scroll to zoom · Drag to pan · Double-click to reset',
+    openZoom: 'Open large preview',
     empty: 'Nothing to display.',
   },
 
@@ -56,12 +59,19 @@ export const en = {
   },
 
   config: {
+    panelLabel: 'Style settings',
     presets: 'Presets',
     common: 'Common settings',
-    theme: 'Theme (chart)',
-    advanced: 'Advanced (themeVariables JSON)',
+    theme: 'Chart brightness',
+    themeHint: 'Independent of the interface light/dark mode. Affects label contrast, halos and the default export background.',
     themeLight: 'Light',
     themeDark: 'Dark',
+    advanced: 'Advanced (themeVariables JSON)',
+    modified: 'Customized',
+    resetPreset: 'Reset to preset',
+    resetAdvanced: 'Reset to preset values',
+    advancedObjectError: 'themeVariables must be a JSON object, e.g. { "fontFamily": "Arial" }',
+    nativeThemeNote: 'Default mermaid theme uses its built-in palette, so font and colour fields are ignored.',
   },
 
   /** 配置面板字段：label 必填，hint 可选 */
@@ -152,13 +162,15 @@ export const en = {
 
   exportDialog: {
     title: 'Export',
-    empty: 'There is nothing to export right now.',
+    empty: 'Nothing to export yet — wait for the preview to finish.',
+    size: 'Output size: {width} × {height} px',
+    tooLarge: 'This resolution is too large for the browser canvas. Pick a lower scale or export SVG.',
     format: 'Format',
     resolution: 'Resolution',
     background: 'Background',
     bgWhite: 'White',
     bgTransparent: 'Transparent (PNG only)',
-    bgCurrent: 'Current theme background',
+    bgCurrent: 'Diagram background',
     filename: 'File name',
     cancel: 'Cancel',
     doExport: 'Export',
@@ -169,7 +181,7 @@ export const en = {
   presets: {
     modern: {
       name: 'Modern (default)',
-      desc: 'ELK orthogonal edges + crisp blue-and-white cards, Notion / Linear flavour',
+      desc: 'ELK orthogonal edges + clean white cards with cool-grey borders, Notion / Linear flavour',
     },
     github: {
       name: 'GitHub',
@@ -185,7 +197,7 @@ export const en = {
     },
     sketch: {
       name: 'Sketch',
-      desc: 'rough.js hand-drawn strokes on warm paper, Excalidraw whiteboard style',
+      desc: 'rough.js hand-drawn strokes on warm paper with restrained handwriting fonts, Excalidraw style',
     },
     anime: {
       name: 'Anime',
@@ -219,5 +231,11 @@ export const en = {
       name: 'Whiteboard',
       desc: 'Rough hand-drawn ink, white nodes, soft pastel groups and a subtle dotted canvas',
     },
+  },
+  mobile: {
+    tabs: 'Workspace areas',
+    edit: 'Edit',
+    preview: 'Preview',
+    style: 'Style',
   },
 };

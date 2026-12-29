@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { presets, getPreset, defaultUiConfig } from '../presets';
+import {
+  presets,
+  getPreset,
+  defaultUiConfig,
+  resolvePresetCfg,
+  presetSvgCss,
+  isConfigModified,
+} from '../presets';
 import { configFields } from '../configSchema';
 import { en } from '../../i18n/en';
 import { zhCN } from '../../i18n/zh-CN';
@@ -93,6 +100,87 @@ describe('configSchema 与 UiConfig 对齐', () => {
       const values = f.options!.map((o) => o.value);
       const current = String(defaultUiConfig[f.key as keyof typeof defaultUiConfig]);
       expect(values, `${f.key} 的默认值 ${current} 不在 options 里`).toContain(current);
+    }
+  });
+});
+
+describe('resolvePresetCfg / presetSvgCss / isConfigModified', () => {
+  it('解析结果不再包含 svgCss 字段（装饰 CSS 只认内置预设）', () => {
+    for (const p of presets) {
+      const cfg = resolvePresetCfg(p.id);
+      expect((cfg as unknown as Record<string, unknown>).svgCss).toBeUndefined();
+      expect(cfg.preset).toBe(p.id);
+    }
+  });
+
+  it('从 cyberpunk 切到 github 不残留上一个预设的 extraThemeVariables', () => {
+    const cyber = resolvePresetCfg('cyberpunk');
+    const github = resolvePresetCfg('github');
+    expect(cyber.extraThemeVariables.background).toBe('#0a0118');
+    expect(github.extraThemeVariables.background).toBe('#ffffff');
+    expect(github.extraThemeVariables).not.toBe(cyber.extraThemeVariables);
+  });
+
+  it('classic 没有 extraThemeVariables 时解析为空对象，默认按钮值正确', () => {
+    const classic = resolvePresetCfg('classic');
+    expect(classic.extraThemeVariables).toEqual({});
+    expect(classic.backgroundPattern).toBe('none');
+    expect(classic.handDrawnStrokeWidth).toBe(1.3);
+  });
+
+  it('只有带装饰的预设返回 svgCss', () => {
+    expect(presetSvgCss('cyberpunk')).toContain('rgba(255,0,170,.6)');
+    expect(presetSvgCss('whiteboard')).toBe('');
+    expect(presetSvgCss('github')).toBe('');
+  });
+
+  it('解析后的预设默认不算已自定义，改动任一字段后判定为已自定义', () => {
+    const base = resolvePresetCfg('nord');
+    expect(isConfigModified(base)).toBe(false);
+    expect(isConfigModified({ ...base, primaryColor: '#123456' })).toBe(true);
+    expect(
+      isConfigModified({ ...base, extraThemeVariables: { ...base.extraThemeVariables, mainBkg: '#000000' } })
+    ).toBe(true);
+  });
+
+  it('extraThemeVariables 键顺序不同不误判为已修改', () => {
+    const base = resolvePresetCfg('nord');
+    const entries = Object.entries(base.extraThemeVariables).reverse();
+    const reordered = Object.fromEntries(entries);
+    expect(isConfigModified({ ...base, extraThemeVariables: reordered })).toBe(false);
+  });
+});
+
+describe('预设体系质量门槛', () => {
+  it('base 预设不再重复定义 mainBkg / nodeBorder，避免覆盖面板主色控件', () => {
+    for (const p of presets) {
+      if (p.cfg.mermaidTheme === 'default') continue;
+      const extra = (p.cfg.extraThemeVariables ?? {}) as Record<string, unknown>;
+      expect(extra.mainBkg, p.id + ' 不应覆盖 mainBkg').toBeUndefined();
+      expect(extra.nodeBorder, p.id + ' 不应覆盖 nodeBorder').toBeUndefined();
+    }
+  });
+
+  it('每套 base 预设都给时序/甘特/饼图备好辅助色，并覆盖 pie1..pie12', () => {
+    for (const p of presets) {
+      if (p.cfg.mermaidTheme === 'default') continue;
+      const extra = (p.cfg.extraThemeVariables ?? {}) as Record<string, unknown>;
+      for (const key of [
+        'noteBkgColor',
+        'noteBorderColor',
+        'noteTextColor',
+        'activationBkgColor',
+        'activationBorderColor',
+        'doneTaskBkgColor',
+        'critBkgColor',
+        'gridColor',
+        'pieSectionTextColor',
+      ]) {
+        expect(typeof extra[key], p.id + ' 缺 ' + key).toBe('string');
+      }
+      for (let i = 1; i <= 12; i++) {
+        expect(typeof extra['pie' + i], p.id + ' 缺 pie' + i).toBe('string');
+      }
     }
   });
 });

@@ -60,14 +60,17 @@ Mermaid 画出来的图**技术上正确，视觉上平庸**。GitHub 原生渲�
 | ✏️ | **实时编辑** | CodeMirror 6 + Mermaid 语法高亮，300ms 防抖渲染，错误行高亮 |
 | 🖌️ | **真·手绘模式** | `look: 'handDrawn'` 用 rough.js 真抖动，不是换字体的假手绘 |
 | 🎚️ | **全可配置** | ELK / Dagre · 连线样式 · 方向 · 间距 · 字体 · 配色 · 节点圆角 · 原始 `themeVariables` JSON |
-| ✨ | **渲染后润色层** | 连线圆角、标签光晕、子图标题上色、节点微投影，对所有图统一生效 |
+| ✨ | **渲染后润色层** | 连线圆角、标签光晕、子图标题上色、节点微投影；Classic / GitHub 走扁平保真模式，不叠加阴影与光晕 |
 | 📐 | **子图自动对齐** | 独立子图用 mermaid `~~~` 隐形边串联，整齐分层 |
 | 🔍 | **矢量缩放平移** | 滚轮以光标为锚点缩放（10%–800%）、拖拽平移、双击复位 |
 | 🖼️ | **图片导出** | PNG（1x/2x/3x）· JPG · SVG，支持透明 / 白色 / 主题背景 |
 | 🔗 | **分享链接** | state → deflate → base64url → `location.hash` |
 | 🌐 | **国际化** | 默认英语 + 简体中文，语言选择存 `localStorage` |
 | 🌗 | **界面明暗独立** | 界面明暗与图表明暗解耦，切预设不会改界面主题 |
-| ⌨️ | **键盘快捷键** | 放大弹窗里 `+` / `-` / `0` / `Esc` |
+| ⌨️ | **键盘快捷键** | 放大弹窗里 `+` / `-` / `0` / `Esc`；预览区 Enter / 空格打开大图 |
+| 💾 | **草稿自动保存** | 代码与样式自动保存在 `localStorage`（250ms 防抖）；打开分享链接未编辑前不会覆盖本地草稿 |
+| 📱 | **移动端工作区** | 小屏改为 编辑 / 预览 / 样式 三标签，支持双指捏合缩放，状态提示不挤动图表 |
+| ♿ | **键盘与读屏友好** | 预设卡片是真正的按钮，弹窗焦点陷阱 + Esc 关闭，导出状态可被读屏感知 |
 
 ## 🚀 快速开始
 
@@ -140,25 +143,25 @@ src/
 
 ## 🎨 预设速查
 
-每个预设的 `cfg` 是 `Partial<UiConfig>`，只覆盖需要改的字段。`extraThemeVariables` 会展开到 mermaid 的 `themeVariables` 末尾，覆盖内置派生值。
+每个预设的 `cfg` 是 `Partial<UiConfig>`，只覆盖需要改的字段。`extraThemeVariables` 会展开到 mermaid 的 `themeVariables` 末尾；节点填充/描边统一由 `primaryColor` / `primaryBorderColor` 驱动，不接受 `mainBkg` / `nodeBorder` 覆盖。每套预设还通过 `diagramAux()` 补齐时序、状态、甘特、饼图等非流程图类型的辅助色。
 
 | 预设 | 底层主题 | 渲染器 | 曲线 | 节点底色 | 描边 | 连线 | 子图底 | 图表明暗 | 设计参考 |
 |------|------|------|------|---------|------|------|--------|--------|---------|
-| 现代（默认） | base | ELK | linear | `#eef4ff` | `#3b82f6` | `#b6c2d4` | `#ffffff` | light | Notion / Linear 卡片 |
+| 现代（默认） | base | ELK | linear | `#ffffff` | `#8fa3bd` | `#7f90a8` | `#f8fafc` | light | Notion / Linear 卡片 |
 | GitHub | base | Dagre | basis | `#ffffff` | `#d0d7de` | `#57606a` | `#f6f8fa` | light | GitHub Primer 灰阶 |
 | 经典 | default | Dagre | basis | `#ECECFF` | `#9370DB` | `#333333` | `#ffffde` | light | Mermaid 原生默认保真 |
-| 暗色 | base | ELK | linear | `#252526` | `#3c3c3c` | `#808080` | `#1e1e1e` | dark | VS Code Dark+ 灰阶 |
-| 手绘风 | base | Dagre（handDrawn） | basis | `#fef9ef` | `#b5854e` | `#a9743f` | `#fff8e1` | light | Excalidraw 白板 |
-| 动漫风 | base | Dagre | cardinal | `#ffeef4` | `#f48fb1` | `#e89cbe` | `#fdf3f8` | light | 樱花 / 少女漫 |
+| 暗色 | base | ELK | linear | `#252526` | `#5a5a5a` | `#8a8a8a` | `#181818` | dark | VS Code Dark+ 灰阶 |
+| 手绘风 | base | Dagre（handDrawn） | basis | `#fef9ef` | `#b5854e` | `#93612f` | `#fff8e1` | light | Excalidraw 白板 |
+| 动漫风 | base | Dagre | cardinal | `#ffeef4` | `#d96290` | `#d96290` | `#fdf3f8` | light | 樱花 / 少女漫 |
 | 赛博朋克 | base | ELK | linear | `#0d0221` | `#00f5ff` | `#ff00aa` | `#190a3a` | dark | Blade Runner 2077 |
-| Tokyo Night | base | ELK | linear | `#24283b` | `#7aa2f7` | `#3d59a1` | `#1a1b26` | dark | VS Code 流行暗色主题 |
-| Catppuccin | base | Dagre | cardinal | `#313244` | `#cba6f7` | `#585b70` | `#1e1e2e` | dark | Mocha pastel 柔和暗色 |
-| Nord | base | ELK | linear | `#3b4252` | `#88c0d0` | `#4c566a` | `#2e3440` | dark | 北欧极简冷蓝灰 |
-| Dracula | base | Dagre | basis | `#44475a` | `#bd93f9` | `#6272a4` | `#282a36` | dark | 经典紫暗色主题 |
-| Solarized Light | base | Dagre | basis | `#eee8d5` | `#268bd2` | `#93a1a1` | `#fdf6e3` | light | 经典浅色护眼色板 |
-| 手绘白板 | base | Dagre（handDrawn） | linear | `#ffffff` | `#1f2937` | `#1f2937` | `#faf5ff` | light | 冷白点阵 + 浅彩手绘白板 |
+| Tokyo Night | base | ELK | linear | `#24283b` | `#5b7ac9` | `#4d6bb5` | `#1a1b26` | dark | VS Code 流行暗色主题 |
+| Catppuccin | base | Dagre | cardinal | `#313244` | `#8c8fb8` | `#7f849c` | `#181825` | dark | Mocha pastel 柔和暗色 |
+| Nord | base | ELK | linear | `#3b4252` | `#81a1c1` | `#81a1c1` | `#2e3440` | dark | 北欧极简冷蓝灰 |
+| Dracula | base | Dagre | basis | `#44475a` | `#bd93f9` | `#6b78bd` | `#21222c` | dark | 经典紫暗色主题 |
+| Solarized Light | base | Dagre | basis | `#f4eedb` | `#657b83` | `#657b83` | `#fdf6e3` | light | 经典浅色护眼色板 |
+| 手绘白板 | base | Dagre（handDrawn） | linear | `#ffffff` | `#1f2937` | `#1f2937` | `#f8f6fc` | light | 冷白点阵 + 浅彩手绘白板 |
 
-表中的「图表明暗」决定**图**的明暗（润色层光晕 + 导出默认背景），与**界面**明暗无关 —— 界面明暗是独立的本地偏好，切预设不影响它。
+表中的「图表明暗」决定**图**的明暗（润色层光晕、预览画布背景与导出默认背景），与**界面**明暗无关 —— 界面明暗是独立的本地偏好，切预设不影响它。
 
 ### `mermaidTheme` 两条路径
 
@@ -294,7 +297,7 @@ transform 缩放的是**已经栅格化好的位图**。SVG 元素被容器压�
 | 连线圆角 | `.edgePath .path` 加 `stroke-linecap/linejoin: round` | ELK 正交折线转角生硬 |
 | 边标签光晕 | `.edgeLabel p` 加同色系 `text-shadow` | 标签压在连线上时可读性差 |
 | 子图标题上色 | `.cluster-label span` / `.cluster text` 按 `cfg.clusterLabelColor` 覆盖颜色（`!important`） | mermaid 把 cluster 标题硬编码 `#000000`，暗色主题下黑字深底不可读 |
-| 预设级装饰 | 通用层之后追加 `cfg.svgCss` | 让每个预设有自己的签名质感（霓虹辉光 / 粉色柔光 / 卡片投影） |
+| 预设级装饰 | 通用层之后追加 `preset.cfg.svgCss`（只信任内置预设） | 让每个预设有自己的签名质感（霓虹辉光 / 粉色柔光 / 卡片投影）；Classic / GitHub 用 `polish: 'flat'` 跳过通用层 |
 | 节点/cluster 圆角 | 给无 `rx` 的 `basic label-container` 和 cluster 补 `rx` 属性 | 直角节点的"文档感"；用属性而非 CSS，保证导出光栅化也生效 |
 | 节点微投影 | `.node > :is(...):not([filter])` 加极淡 `drop-shadow` | 把节点从纸面"托"起来；已有 filter 的元素跳过，避免覆盖 handDrawn 内置投影 |
 

@@ -28,6 +28,10 @@ export const _testables = { sanitizeFontStack };
  * 当 mermaidTheme === 'default' 时，直接用 mermaid 内置 default 主题，
  * 不传 themeVariables，让 mermaid 自行解析完整色板（与 GitHub 完全一致）。
  */
+function pickString(v: unknown, fallback: string): string {
+  return typeof v === 'string' && v.trim() !== '' ? v : fallback;
+}
+
 export function buildMermaidConfig(cfg: UiConfig): Record<string, unknown> {
   const flowchart: Record<string, unknown> = {
     defaultRenderer: cfg.renderer,
@@ -47,19 +51,89 @@ export function buildMermaidConfig(cfg: UiConfig): Record<string, unknown> {
     };
   }
 
+  const dark = cfg.theme === 'dark';
   const themeVariables: Record<string, unknown> = {
     fontSize: `${cfg.fontSize}px`,
     fontFamily: sanitizeFontStack(cfg.fontFamily),
     primaryColor: cfg.primaryColor,
     primaryBorderColor: cfg.primaryBorderColor,
-    primaryTextColor: cfg.theme === 'dark' ? '#e5e7eb' : '#1f2937',
-    textColor: cfg.theme === 'dark' ? '#e2e8f0' : '#334155',
-    nodeTextColor: cfg.theme === 'dark' ? '#e2e8f0' : '#334155',
+    primaryTextColor: dark ? '#e5e7eb' : '#1f2937',
+    textColor: dark ? '#e2e8f0' : '#334155',
+    nodeTextColor: dark ? '#e2e8f0' : '#334155',
     lineColor: cfg.lineColor,
     clusterBkg: cfg.clusterBkg,
-    clusterBorder: cfg.theme === 'dark' ? '#3a4a63' : '#dde5ef',
+    clusterBorder: dark ? '#3a4a63' : '#dde5ef',
     ...cfg.extraThemeVariables,
+    // 面板控件是节点填充/描边的唯一来源：高级 JSON 里的旧 mainBkg / nodeBorder 键不允许覆盖，
+    // 避免两套颜色变量打架导致面板改色无效或强调色消失。
+    mainBkg: cfg.primaryColor,
+    nodeBorder: cfg.primaryBorderColor,
   };
+
+  const background = pickString(themeVariables.background, dark ? '#0c0a09' : '#ffffff');
+  const nodeText = pickString(
+    themeVariables.nodeTextColor,
+    pickString(themeVariables.textColor, dark ? '#e2e8f0' : '#334155')
+  );
+  const accent = pickString(themeVariables.primaryTextColor, cfg.primaryBorderColor);
+
+  // 跨图表兜底：时序 / 状态 / 类图 / 甘特图都从同一组基础色派生；
+  // 预设可在 extraThemeVariables 中覆盖同名键（便签、任务状态、饼图等）。
+  const derived: Record<string, unknown> = {
+    background,
+    actorBkg: cfg.primaryColor,
+    actorBorder: cfg.primaryBorderColor,
+    actorTextColor: nodeText,
+    actorLineColor: cfg.primaryBorderColor,
+    labelBoxBkgColor: cfg.primaryColor,
+    labelBoxBorderColor: cfg.primaryBorderColor,
+    labelTextColor: nodeText,
+    loopTextColor: nodeText,
+    signalColor: cfg.lineColor,
+    signalTextColor: nodeText,
+    classText: nodeText,
+    transitionColor: cfg.lineColor,
+    transitionLabelColor: nodeText,
+    stateLabelColor: nodeText,
+    stateBkg: cfg.clusterBkg,
+    stateBorder: cfg.primaryBorderColor,
+    compositeBackground: cfg.clusterBkg,
+    compositeTitleBackground: background,
+    compositeBorder: cfg.primaryBorderColor,
+    labelBackgroundColor: background,
+    taskBkgColor: cfg.primaryColor,
+    taskBorderColor: cfg.primaryBorderColor,
+    taskTextColor: nodeText,
+    taskTextLightColor: nodeText,
+    taskTextDarkColor: nodeText,
+    taskTextOutsideColor: nodeText,
+    taskTextClickableColor: nodeText,
+    activeTaskBkgColor: cfg.clusterBkg,
+    activeTaskBorderColor: accent,
+    doneTaskBkgColor: dark ? '#3a3a3a' : '#e7e5e4',
+    doneTaskBorderColor: dark ? '#71717a' : '#a8a29e',
+    critBkgColor: dark ? '#4a1f1f' : '#fee2e2',
+    critBorderColor: dark ? '#f87171' : '#ef4444',
+    gridColor: dark ? '#3a3a3a' : '#e7e5e4',
+    todayLineColor: accent,
+    sectionBkgColor: cfg.clusterBkg,
+    altSectionBkgColor: background,
+    sectionBkgColor2: cfg.primaryColor,
+    noteBkgColor: dark ? '#33302a' : '#fef3c7',
+    noteBorderColor: dark ? '#8a7a4a' : '#d4a72c',
+    noteTextColor: dark ? '#e7e5e4' : '#422006',
+    activationBkgColor: cfg.clusterBkg,
+    activationBorderColor: cfg.primaryBorderColor,
+    pieSectionTextColor: dark ? background : '#0f172a',
+    pieLegendTextColor: nodeText,
+    pieTitleTextColor: nodeText,
+    pieStrokeColor: background,
+    pieOuterStrokeColor: background,
+    pieOpacity: '1',
+  };
+  for (const [key, value] of Object.entries(derived)) {
+    if (themeVariables[key] === undefined) themeVariables[key] = value;
+  }
 
   return {
     startOnLoad: false,
@@ -83,7 +157,20 @@ export function injectInit(code: string, cfg: UiConfig): string {
   return `%%{init: ${json}}%%\n${stripped}`;
 }
 
+/** injectInit 在源码前额外插入的行数，供错误行号映射使用 */
+export const INJECTED_INIT_LINES = 1;
+
+/**
+ * 把 mermaid 渲染结果里的行号映射回用户源码行号。
+ * injectInit 总是在最前面加一行 init 指令；用户自带的 init 指令会被清成
+ * 等量空行（保留换行数），所以两者之间只差这固定的一行。
+ */
+export function mapRenderedLineToSource(line: number): number {
+  return Math.max(1, line - INJECTED_INIT_LINES);
+}
+
 function stripInit(code: string): string {
-  // 匹配 %%{init: ...}%% 直到 %% 结束（可能跨行）
-  return code.replace(/%%\{init:[\s\S]*?\}%%\s*/g, '').replace(/^\s+/, '');
+  // 匹配 %%{init: ...}%% 直到 %% 结束（可能跨行），替换为仅保留换行数的空白，
+  // 这样既清掉用户的 init，又不会让后续源码的行号发生偏移。
+  return code.replace(/%%\{init:[\s\S]*?\}%%/g, (m) => m.replace(/[^\n]/g, ''));
 }

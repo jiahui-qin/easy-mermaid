@@ -1,11 +1,12 @@
-import { defaultUiConfig } from './theme';
+import { resolvePresetCfg } from './core/presets';
 
 /**
- * 默认示例图：Beauty Mermaid 自身的架构与数据流。
+ * 默认示例图：Easy Mermaid 自身的架构与数据流。
  *
  * 选它作为默认内容有三个原因：
  * 1. 用户打开工具就能立刻看懂它在做什么，而不是一张无关的业务图；
- * 2. 图里覆盖了 subgraph / 虚线边 / 节点多行标签 / classDef，正好演示工具能力；
+ * 2. 图里覆盖了 subgraph / 虚线边 / 节点多行标签 / 跨层连线，正好演示工具能力；
+ *    刻意不写 classDef 硬编码颜色——节点色必须完全交给当前预设，否则暗色主题会被浅色覆盖。
  * 3. 它本身就是一张"自解释文档"，随项目演进一起更新。
  */
 export const SAMPLE = `flowchart TB
@@ -36,7 +37,7 @@ export const SAMPLE = `flowchart TB
 
     Editor -->|"mermaid source"| Init
     Config -->|"UiConfig"| Init
-    Presets -->|"theme + svgCss"| Config
+    Presets -->|"preset style"| Config
     Schema -->|"field schema"| Config
     Init --> Align --> Render
     Render -->|"polished svg"| Preview
@@ -47,19 +48,12 @@ export const SAMPLE = `flowchart TB
     TopBar -.->|"open modal"| Export
     TopBar -.->|"open modal"| Zoom
     Preview -.->|"click to zoom"| Zoom
-
-    classDef ui fill:#eef4ff,stroke:#3b82f6,stroke-width:1.5px
-    classDef core fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px
-    classDef out fill:#ecfdf5,stroke:#10b981,stroke-width:1.5px
-
-    class Editor,Preview,Config,TopBar,Export,Zoom ui
-    class Init,Align,Render,Presets,Schema,Img,Share core
-    class Svg,Png,Link out
 `;
 
 export const DEFAULT_CODE = SAMPLE;
 
 export const defaultState = {
   code: DEFAULT_CODE,
-  cfg: defaultUiConfig,
+  // 首次打开就应用完整 Modern 预设（含辅助色），而不是只有基础字段的壳配置
+  cfg: resolvePresetCfg('modern'),
 };

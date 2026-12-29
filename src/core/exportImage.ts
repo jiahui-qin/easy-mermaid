@@ -58,7 +58,7 @@ export async function exportRaster(
   }
 }
 
-function viewBoxSize(svg: string): { width: number; height: number } | null {
+export function viewBoxSize(svg: string): { width: number; height: number } | null {
   const m = /viewBox\s*=\s*"([\d.\-\s]+)"/.exec(svg);
   if (!m) return null;
   const parts = m[1].trim().split(/\s+/).map(Number);
@@ -364,7 +364,7 @@ function liveLabelStyles(liveSvg: Element | null): LiveLabelStyle[] {
   });
 }
 
-function intrinsicSize(svg: string): { width: number; height: number } {
+export function intrinsicSize(svg: string): { width: number; height: number } {
   const w = /width\s*=\s*"([\d.]+)/.exec(svg)?.[1];
   const h = /height\s*=\s*"([\d.]+)/.exec(svg)?.[1];
   return { width: w ? parseFloat(w) : 800, height: h ? parseFloat(h) : 600 };

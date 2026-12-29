@@ -131,4 +131,44 @@ describe('decodeState cfg 白名单（恶意 hash 防御）', () => {
     const cfg = await roundtripCfg('evil-string-cfg');
     expect(cfg.preset).toBe(defaultState.cfg.preset);
   });
+
+  it('颜色字段拒绝跳出 <style> 的注入字符', async () => {
+    const cfg = await roundtripCfg({
+      clusterLabelColor: 'red}</style><img src=x onerror=alert(1)>',
+      primaryColor: '#ff0000;}body{display:none',
+      primaryBorderColor: 'rgb(10, 20, 30)',
+    });
+    expect(cfg.clusterLabelColor).toBe(defaultState.cfg.clusterLabelColor);
+    expect(cfg.primaryColor).toBe(defaultState.cfg.primaryColor);
+    expect(cfg.primaryBorderColor).toBe('rgb(10, 20, 30)');
+  });
+
+  it('svgCss 不属于用户配置，分享链接里的 svgCss 被丢弃', async () => {
+    const cfg = await roundtripCfg({
+      preset: 'cyberpunk',
+      svgCss: '</style><img src=x onerror=alert(1)>',
+    });
+    expect((cfg as unknown as Record<string, unknown>).svgCss).toBeUndefined();
+    expect(cfg.preset).toBe('cyberpunk');
+  });
+
+  it('未知 preset id 回退到默认预设', async () => {
+    const cfg = await roundtripCfg({ preset: '<img src=x onerror=alert(1)>' });
+    expect(cfg.preset).toBe(defaultState.cfg.preset);
+  });
+
+  it('fontFamily 与 extraThemeVariables 的异常字符被过滤', async () => {
+    const cfg = await roundtripCfg({
+      fontFamily: 'Arial;} </style><img src=x>',
+      extraThemeVariables: {
+        mainBkg: '#ffffff',
+        evil: 'red;}</style><script>alert(1)</script>',
+        evilKey: '<b>',
+      },
+    });
+    expect(cfg.fontFamily).toBe(defaultState.cfg.fontFamily);
+    expect(cfg.extraThemeVariables.mainBkg).toBe('#ffffff');
+    expect(cfg.extraThemeVariables.evil).toBeUndefined();
+    expect(cfg.extraThemeVariables.evilKey).toBeUndefined();
+  });
 });

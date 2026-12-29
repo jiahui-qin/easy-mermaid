@@ -30,8 +30,6 @@ export interface UiConfig {
   theme: 'light' | 'dark';
   /** 子图标题颜色（润色层用；缺省按明暗主题给默认值） */
   clusterLabelColor?: string;
-  /** 预设级 SVG 装饰 CSS，注入在通用润色层之后，可用 !important 覆盖通用层 */
-  svgCss?: string;
   // 高级层，并入 mermaid themeVariables
   extraThemeVariables: Record<string, unknown>;
 }
@@ -47,5 +45,10 @@ export interface Preset {
   nameKey: TranslationKey;
   /** 描述文案路径（指向 i18n 字典的 presets.<id>.desc） */
   descKey: TranslationKey;
-  cfg: Partial<UiConfig>;
+  cfg: Partial<UiConfig> & {
+    /** 预设级 SVG 装饰 CSS。只从可信预设读取，不进入用户状态、分享链接或本地草稿 */
+    svgCss?: string;
+    /** 通用润色模式：flat = 去掉投影/光晕等润色，保持经典或 GitHub 的扁平保真 */
+    polish?: 'flat';
+  };
 }

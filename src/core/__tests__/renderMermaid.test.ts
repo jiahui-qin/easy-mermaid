@@ -47,4 +47,43 @@ describe('Whiteboard SVG 润色', () => {
     expect(out).not.toContain('bm-dot-grid');
     expect(out).not.toContain('.rough-node .basic.label-container');
   });
+
+  it('预设装饰 CSS 按 preset 从内置预设读取（cyberpunk 有霓虹辉光）', () => {
+    const cfg = { ...defaultUiConfig, preset: 'cyberpunk' };
+    const out = _testables.polishSvg('<svg viewBox="0 0 100 100"></svg>', cfg);
+    expect(out).toContain('rgba(0,245,255,.45)');
+  });
+
+  it('clusterLabelColor 非法时回退安全默认色，不把注入字符写进 style', () => {
+    const cfg = { ...defaultUiConfig, clusterLabelColor: 'red}</style><img src=x onerror=alert(1)>' };
+    const out = _testables.polishSvg('<svg viewBox="0 0 100 100"></svg>', cfg);
+    expect(out).not.toContain('onerror');
+    expect(out).toContain('.cluster-label span{color:#475569 !important;}');
+  });
+
+  it('Classic / GitHub 使用 flat 模式：不注入通用投影与文字光晕', () => {
+    const classic = { ...defaultUiConfig, ...getPreset('classic').cfg };
+    const github = { ...defaultUiConfig, ...getPreset('github').cfg };
+    const classicOut = _testables.polishSvg('<svg viewBox="0 0 100 100"></svg>', classic);
+    const githubOut = _testables.polishSvg('<svg viewBox="0 0 100 100"></svg>', github);
+    // classic 仍保留子图标题颜色覆盖，但没有润色层的投影与光晕
+    expect(classicOut).toContain('.cluster-label span{color:#7a6f1f !important;}');
+    expect(classicOut).not.toContain('text-shadow:0 0 3px');
+    expect(classicOut).not.toContain('drop-shadow');
+    expect(githubOut).not.toContain('text-shadow:0 0 3px');
+    expect(githubOut).not.toContain('drop-shadow');
+  });
+});
+
+describe('sanitizeCssColor', () => {
+  it('只接受 hex / rgb(a) / hsl(a) / transparent', () => {
+    const pick = (v: string | undefined) => _testables.sanitizeCssColor(v, '#fallback');
+    expect(pick('#112233')).toBe('#112233');
+    expect(pick('#abc')).toBe('#abc');
+    expect(pick('rgba(0, 0, 0, 0.5)')).toBe('rgba(0, 0, 0, 0.5)');
+    expect(pick('transparent')).toBe('transparent');
+    expect(pick('red}</style>')).toBe('#fallback');
+    expect(pick('expression(alert(1))')).toBe('#fallback');
+    expect(pick(undefined)).toBe('#fallback');
+  });
 });

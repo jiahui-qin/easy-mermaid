@@ -60,14 +60,17 @@ All screenshots below are the **same diagram** (the app's own architecture, the 
 | ✏️ | **Live editing** | CodeMirror 6 with Mermaid syntax highlighting, 300 ms debounce, error-line highlighting |
 | 🖌️ | **True hand-drawn mode** | `look: 'handDrawn'` — real rough.js jitter, not a cursive font pretending |
 | 🎚️ | **Fully configurable** | ELK / Dagre · edge style · direction · spacing · fonts · colors · corner radius · raw `themeVariables` JSON |
-| ✨ | **Post-render polish layer** | Rounded edge joins, label halos, recolored subgraph titles, node micro-shadows — applied to every diagram |
+| ✨ | **Post-render polish layer** | Rounded edge joins, label halos, recolored subgraph titles, node micro-shadows — skipped for flat Classic / GitHub so they stay faithful |
 | 📐 | **Auto-align subgraphs** | Orphan subgraphs get chained with invisible `~~~` edges so they stack neatly |
 | 🔍 | **Vector zoom & pan** | Wheel zoom anchored at the cursor (10 %–800 %), drag to pan, double-click to reset |
 | 🖼️ | **Image export** | PNG (1×/2×/3×) · JPG · SVG, with transparent / white / theme background |
 | 🔗 | **Shareable links** | State → deflate → base64url → `location.hash` |
 | 🌐 | **i18n** | English (default) and Simplified Chinese, persisted in `localStorage` |
 | 🌗 | **Independent UI theme** | The interface light/dark switch is decoupled from the diagram theme |
-| ⌨️ | **Keyboard shortcuts** | `+` / `-` / `0` / `Esc` in the zoom modal |
+| ⌨️ | **Keyboard shortcuts** | `+` / `-` / `0` / `Esc` in the zoom modal; Enter / Space opens the large preview |
+| 💾 | **Draft autosave** | Code and style are kept in `localStorage` (250 ms debounce); opening a shared link never overwrites your draft before you edit |
+| 📱 | **Mobile workspace** | Edit / Preview / Style tabs on small screens, two-finger pinch zoom, and non-shifting status overlays |
+| ♿ | **Keyboard & screen-reader friendly** | Preset cards are real buttons, dialogs trap focus and close on Esc, export states are announced |
 
 ## 🚀 Quick Start
 
@@ -140,25 +143,25 @@ src/
 
 ## 🎨 Presets
 
-Each preset's `cfg` is a `Partial<UiConfig>` that only overrides what it needs. `extraThemeVariables` is merged into Mermaid's `themeVariables` and wins over the built-in derived values.
+Each preset's `cfg` is a `Partial<UiConfig>` that only overrides what it needs. `extraThemeVariables` is merged into Mermaid's `themeVariables`; node fill and border are always driven by `primaryColor` / `primaryBorderColor` and cannot be overridden by legacy `mainBkg` / `nodeBorder` keys. Each preset also fills non-flowchart colors (sequence, state, gantt, pie) through `diagramAux()`.
 
 | Preset | Theme | Renderer | Edge style | Node fill | Stroke | Edge | Subgraph | Chart theme | Reference |
 |---|---|---|---|---|---|---|---|---|---|
-| Modern *(default)* | base | ELK | orthogonal | `#eef4ff` | `#3b82f6` | `#b6c2d4` | `#ffffff` | light | Notion / Linear cards |
+| Modern *(default)* | base | ELK | orthogonal | `#ffffff` | `#8fa3bd` | `#7f90a8` | `#f8fafc` | light | Notion / Linear cards |
 | GitHub | base | Dagre | bezier | `#ffffff` | `#d0d7de` | `#57606a` | `#f6f8fa` | light | GitHub Primer greyscale |
 | Classic | default | Dagre | bezier | `#ECECFF` | `#9370DB` | `#333333` | `#ffffde` | light | Native Mermaid default |
-| Dark | base | ELK | orthogonal | `#252526` | `#3c3c3c` | `#808080` | `#1e1e1e` | dark | VS Code Dark+ |
-| Sketch | base | Dagre *(handDrawn)* | bezier | `#fef9ef` | `#b5854e` | `#a9743f` | `#fff8e1` | light | Excalidraw whiteboard |
-| Anime | base | Dagre | cardinal | `#ffeef4` | `#f48fb1` | `#e89cbe` | `#fdf3f8` | light | Sakura / shōjo |
+| Dark | base | ELK | orthogonal | `#252526` | `#5a5a5a` | `#8a8a8a` | `#181818` | dark | VS Code Dark+ |
+| Sketch | base | Dagre *(handDrawn)* | bezier | `#fef9ef` | `#b5854e` | `#93612f` | `#fff8e1` | light | Excalidraw whiteboard |
+| Anime | base | Dagre | cardinal | `#ffeef4` | `#d96290` | `#d96290` | `#fdf3f8` | light | Sakura / shōjo |
 | Cyberpunk | base | ELK | orthogonal | `#0d0221` | `#00f5ff` | `#ff00aa` | `#190a3a` | dark | Blade Runner 2077 |
-| Tokyo Night | base | ELK | orthogonal | `#24283b` | `#7aa2f7` | `#3d59a1` | `#1a1b26` | dark | Popular VS Code theme |
-| Catppuccin | base | Dagre | cardinal | `#313244` | `#cba6f7` | `#585b70` | `#1e1e2e` | dark | Mocha pastel |
-| Nord | base | ELK | orthogonal | `#3b4252` | `#88c0d0` | `#4c566a` | `#2e3440` | dark | Nordic minimal |
-| Dracula | base | Dagre | bezier | `#44475a` | `#bd93f9` | `#6272a4` | `#282a36` | dark | Classic purple dark theme |
-| Solarized Light | base | Dagre | bezier | `#eee8d5` | `#268bd2` | `#93a1a1` | `#fdf6e3` | light | Classic light palette |
-| Whiteboard | base | Dagre *(handDrawn)* | orthogonal | `#ffffff` | `#1f2937` | `#1f2937` | `#faf5ff` | light | Cool dotted Excalidraw-style whiteboard |
+| Tokyo Night | base | ELK | orthogonal | `#24283b` | `#5b7ac9` | `#4d6bb5` | `#1a1b26` | dark | Popular VS Code theme |
+| Catppuccin | base | Dagre | cardinal | `#313244` | `#8c8fb8` | `#7f849c` | `#181825` | dark | Mocha pastel |
+| Nord | base | ELK | orthogonal | `#3b4252` | `#81a1c1` | `#81a1c1` | `#2e3440` | dark | Nordic minimal |
+| Dracula | base | Dagre | bezier | `#44475a` | `#bd93f9` | `#6b78bd` | `#21222c` | dark | Classic purple dark theme |
+| Solarized Light | base | Dagre | bezier | `#f4eedb` | `#657b83` | `#657b83` | `#fdf6e3` | light | Classic light palette |
+| Whiteboard | base | Dagre *(handDrawn)* | orthogonal | `#ffffff` | `#1f2937` | `#1f2937` | `#f8f6fc` | light | Cool dotted Excalidraw-style whiteboard |
 
-The "Chart theme" column is the **diagram's** light/dark mode (it drives the polish-layer halos and the export background). The **interface** light/dark switch is an independent local preference — switching presets never changes it.
+The "Chart theme" column is the **diagram's** light/dark mode (it drives the polish-layer halos, the preview canvas background and the export background). The **interface** light/dark switch is an independent local preference — switching presets never changes it.
 
 ### The two `mermaidTheme` paths
 
@@ -294,7 +297,7 @@ Other details:
 | Rounded edge joins | `stroke-linecap` / `stroke-linejoin: round` on `.edgePath .path` | ELK's orthogonal edges have harsh corners |
 | Edge label halo | Same-hue `text-shadow` on `.edgeLabel p` | Labels sitting on top of a line are hard to read |
 | Subgraph title color | Override `.cluster-label span` / `.cluster text` with `cfg.clusterLabelColor` (`!important`) | Mermaid hardcodes cluster titles to `#000000` — black on a dark background is unreadable |
-| Preset decoration | `cfg.svgCss` appended after the generic layer | Each preset gets its own signature (neon glow, soft shadow, card depth) |
+| Preset decoration | `preset.cfg.svgCss` appended after the generic layer (trusted presets only) | Each preset gets its own signature (neon glow, soft shadow, card depth); Classic / GitHub use `polish: 'flat'` to skip the generic layer |
 | Node / cluster radius | Add `rx` to `basic label-container` rects and cluster rects when `cfg.radius > 0` | Square nodes look like documentation; attributes (not CSS) so rasterized exports match |
 | Node micro-shadow | A barely-there `drop-shadow` on `.node > :is(...)` | Lifts nodes off the page — elements that already have a `filter` are skipped so the hand-drawn preset keeps its built-in shadow |
 

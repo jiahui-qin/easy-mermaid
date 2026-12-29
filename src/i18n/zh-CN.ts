@@ -9,7 +9,7 @@ import type { TranslationTree } from './types';
  */
 export const zhCN: TranslationTree = {
   app: {
-    title: 'Beauty Mermaid',
+    title: 'Easy Mermaid',
     tagline: '在浏览器里把 Mermaid 图变好看',
     langLabel: '语言',
     langZh: '中文',
@@ -20,6 +20,8 @@ export const zhCN: TranslationTree = {
     currentPreset: '当前预设：{preset} · {engine}',
     handDrawn: '手绘',
     tutorials: '教程',
+    sample: '示例',
+    sampleTitle: '恢复默认示例（可按 Ctrl+Z 撤销）',
     share: '分享链接',
     copied: '已复制 ✓',
     themeDark: '🌙 暗色',
@@ -35,11 +37,12 @@ export const zhCN: TranslationTree = {
   preview: {
     rendering: '渲染中…',
     errorAtLine: '行 {line}：{message}',
-    empty: '没有可显示的图。',
+    empty: '在左侧输入 Mermaid 代码即可预览。',
   },
 
   viewer: {
     badgeTitle: '滚轮缩放 · 拖拽平移 · 双击复位',
+    openZoom: '打开放大预览',
     empty: '没有可显示的图。',
   },
 
@@ -54,12 +57,19 @@ export const zhCN: TranslationTree = {
   },
 
   config: {
+    panelLabel: '样式设置',
     presets: '预设',
     common: '常用配置',
-    theme: '主题（图表）',
-    advanced: '高级（themeVariables JSON）',
+    theme: '图表明暗',
+    themeHint: '与界面明暗无关，影响图表文字对比、光晕与导出默认背景。',
     themeLight: '浅色',
     themeDark: '深色',
+    advanced: '高级（themeVariables JSON）',
+    modified: '已自定义',
+    resetPreset: '恢复预设',
+    resetAdvanced: '重置为预设值',
+    advancedObjectError: 'themeVariables 需要是一个 JSON 对象，例如 { "fontFamily": "Arial" }',
+    nativeThemeNote: 'Default 底层主题使用 mermaid 原生色板，字号、字体与颜色控件在此模式下不生效。',
   },
 
   fields: {
@@ -148,13 +158,15 @@ export const zhCN: TranslationTree = {
 
   exportDialog: {
     title: '导出',
-    empty: '当前没有可导出的图。',
+    empty: '暂无可导出的图表——请等待预览渲染完成。',
+    size: '输出尺寸：{width} × {height} px',
+    tooLarge: '当前分辨率超出浏览器画布上限，请降低倍率或改用 SVG。',
     format: '格式',
     resolution: '分辨率',
     background: '背景',
     bgWhite: '白色',
     bgTransparent: '透明（仅 PNG）',
-    bgCurrent: '当前主题背景',
+    bgCurrent: '图表背景',
     filename: '文件名',
     cancel: '取消',
     doExport: '导出',
@@ -164,7 +176,7 @@ export const zhCN: TranslationTree = {
   presets: {
     modern: {
       name: '现代（默认）',
-      desc: 'ELK 直角折线 + 清爽蓝白卡片，Notion / Linear 风格',
+      desc: 'ELK 直角折线 + 冷灰描边的清爽白卡片，Notion / Linear 风格',
     },
     github: {
       name: 'GitHub',
@@ -180,7 +192,7 @@ export const zhCN: TranslationTree = {
     },
     sketch: {
       name: '手绘风',
-      desc: 'rough.js 真·手绘线条 + 暖色纸质感，Excalidraw 白板风格',
+      desc: 'rough.js 真·手绘线条 + 暖纸棕墨 + 克制的系统手写体，Excalidraw 手绘风',
     },
     anime: {
       name: '动漫风',
@@ -214,5 +226,12 @@ export const zhCN: TranslationTree = {
       name: '手绘白板',
       desc: '深灰手绘线条 + 白色节点 + 浅彩分组，配轻点阵画布',
     },
+  },
+
+  mobile: {
+    tabs: '工作区切换',
+    edit: '编辑',
+    preview: '预览',
+    style: '样式',
   },
 };

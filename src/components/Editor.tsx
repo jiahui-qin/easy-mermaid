@@ -115,11 +115,16 @@ export default function Editor({ value, errorLine, onChange }: Props) {
     }
   }, [value]);
 
-  // 错误行高亮
+  // 错误行高亮 + 自动滚动到错误位置（长源码里错误可能在视口外）
   useEffect(() => {
     const view = viewRef.current;
     if (!view) return;
-    view.dispatch({ effects: setErrorLineEffect.of(errorLine ?? null) });
+    const effects: StateEffect<unknown>[] = [setErrorLineEffect.of(errorLine ?? null)];
+    if (errorLine && errorLine >= 1) {
+      const line = view.state.doc.line(Math.min(errorLine, view.state.doc.lines));
+      effects.push(EditorView.scrollIntoView(line.from, { y: 'center' }));
+    }
+    view.dispatch({ effects });
   }, [errorLine]);
 
   return <div ref={hostRef} className="cm-host" />;

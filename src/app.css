@@ -84,6 +84,21 @@ button.primary:hover {
   opacity: 0.9;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+button.primary:disabled:hover {
+  border-color: transparent;
+  color: var(--accent-foreground);
+}
+
 /* TopBar 里的外链（教程页入口），观感与 button 一致 */
 .topbar a.link-btn {
   background: var(--bg-panel);
@@ -124,6 +139,13 @@ input[type='checkbox'] {
   accent-color: var(--accent);
 }
 
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .app {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -135,14 +157,33 @@ input[type='checkbox'] {
   gap: 0;
 }
 
-.topbar {
+.top {
   grid-area: topbar;
+  min-width: 0;
+}
+
+/* 移动端工作区标签：桌面端隐藏，≤900px 显示为单面板切换 */
+.mobile-tabs {
+  display: none;
+}
+
+.topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 10px 16px;
   background: var(--bg-panel);
   border-bottom: 1px solid var(--border);
+}
+
+.topbar button,
+.topbar a.link-btn {
+  white-space: nowrap;
+}
+
+.share-btn {
+  min-width: 6.8em;
 }
 
 .topbar h1 {
@@ -176,10 +217,9 @@ input[type='checkbox'] {
 }
 
 .preview-area {
+  position: relative;
   background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
-  background-size: 18px 18px;
-  overflow: auto;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -219,6 +259,74 @@ input[type='checkbox'] {
   margin-bottom: 20px;
 }
 
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+.modified-note {
+  margin: -8px 0 8px;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+button.link-action {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+button.link-action:hover {
+  background: none;
+  border: none;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+details.advanced > summary {
+  cursor: pointer;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  user-select: none;
+}
+
+details.advanced > summary:hover {
+  color: var(--text);
+}
+
+details.advanced[open] > summary {
+  margin-bottom: 8px;
+}
+
+.advanced-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.error-hint {
+  color: var(--danger) !important;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
 .field {
   margin-bottom: 12px;
 }
@@ -236,6 +344,13 @@ input[type='checkbox'] {
   margin-top: 4px;
 }
 
+.native-note {
+  margin: -4px 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 .preset-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -243,6 +358,11 @@ input[type='checkbox'] {
 }
 
 .preset-card {
+  display: block;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 10px;
@@ -255,6 +375,7 @@ input[type='checkbox'] {
 .preset-card:hover {
   transform: translateY(-1px);
   border-color: var(--accent);
+  color: var(--text);
 }
 
 .preset-card.active {
@@ -309,13 +430,21 @@ input[type='checkbox'] {
 }
 
 .error-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  max-height: 45%;
+  overflow: auto;
   padding: 10px 12px;
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  background: color-mix(in srgb, var(--danger) 12%, var(--bg-panel));
   color: var(--danger);
   border-bottom: 1px solid var(--danger);
   font-family: 'SF Mono', Consolas, monospace;
   font-size: 12px;
   white-space: pre-wrap;
+  word-break: break-word;
 }
 
 /* 预览画布：容器链高度确定化，svg 铺满（ZoomViewer 内部按 viewBox 比例
@@ -342,6 +471,12 @@ input[type='checkbox'] {
 
 .zoom-viewer.grab {
   cursor: grab;
+}
+
+.zoom-viewer:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 6px;
 }
 
 .zoom-viewer-inner {
@@ -374,6 +509,15 @@ input[type='checkbox'] {
   justify-content: center;
 }
 
+.zoom-viewer-hint > span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-panel) 92%, transparent);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
 /* mermaid 输出的 svg 自带 style="max-width: XXpx"，顶掉才能按容器自适应 */
 .zoom-viewer svg {
   max-width: none !important;
@@ -402,9 +546,18 @@ input[type='checkbox'] {
 }
 
 .loading {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-panel) 90%, transparent);
   color: var(--text-muted);
-  font-size: 13px;
-  padding: 12px;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
 }
 
 .dialog-backdrop {
@@ -429,6 +582,15 @@ input[type='checkbox'] {
 .dialog h3 {
   margin: 0 0 12px;
   font-size: 15px;
+}
+
+.dialog:focus,
+.zoom-modal:focus {
+  outline: none;
+}
+
+.hint.export-size {
+  margin: -4px 0 10px;
 }
 
 .dialog .row {
@@ -566,11 +728,8 @@ input[type='checkbox'] {
   overflow: hidden;
   display: flex;
   background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
-  background-size: 18px 18px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  overflow: hidden;
 }
 
 .zoom-footer {
@@ -583,53 +742,92 @@ input[type='checkbox'] {
 }
 
 /* === 移动端适配 ===
-   ≤900px：桌面三栏（编辑|预览 + 右侧面板）改为单列纵向流——
-   顶栏 → 编辑器 → 预览 → 配置面板，整页自然滚动。
-   编辑器/预览用视口高度定界（dvh 兼容移动端地址栏伸缩），
-   CodeMirror 的 flex 容器链照常工作。 */
+   ≤900px：顶栏 + 三标签（编辑 / 预览 / 样式）的单面板工作区，
+   调样式时可以直接切回预览，不再把配置面板排在预览下方；
+   整屏用 dvh 定高，内部面板各自滚动（兼容移动端地址栏伸缩）。 */
 @media (max-width: 900px) {
   .app {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    grid-template-areas:
-      'topbar'
-      'main'
-      'panel';
-    height: auto;
-    min-height: 100vh;
-    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .top {
+    flex-shrink: 0;
   }
 
   .topbar {
     flex-wrap: wrap;
     gap: 8px;
     padding: 8px 12px;
+    border-bottom: none;
+  }
+
+  .topbar button,
+  .topbar a.link-btn {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .mobile-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-tab {
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .mobile-tab[aria-selected='true'],
+  .mobile-tab[aria-selected='true']:hover {
+    background: var(--accent);
+    border-color: transparent;
+    color: var(--accent-foreground);
   }
 
   .main {
+    flex: 1;
+    min-height: 0;
     grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .main > .editor-area,
+  .main > .preview-area {
+    height: auto;
+    max-height: none;
+    min-height: 0;
   }
 
   .main > .editor-area {
-    height: 42vh;
-    height: 42dvh;
     border-right: none;
-    border-bottom: 1px solid var(--border);
-    max-height: none;
-  }
-
-  .main > .preview-area {
-    height: 46vh;
-    height: 46dvh;
-    max-height: none;
   }
 
   .panel {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     border-left: none;
-    border-top: 1px solid var(--border);
+    border-top: none;
     max-height: none;
     /* 底部留出 iOS 安全区，避免内容贴着 home 指示条 */
     padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+
+  /* 一次只显示一个工作区面板；桌面端 data-mobile-tab 不影响布局 */
+  .app[data-mobile-tab='edit'] .main > .preview-area,
+  .app[data-mobile-tab='preview'] .main > .editor-area,
+  .app[data-mobile-tab='edit'] .panel,
+  .app[data-mobile-tab='preview'] .panel,
+  .app[data-mobile-tab='style'] .main {
+    display: none;
   }
 }
 
@@ -653,3 +851,11 @@ input[type='checkbox'] {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
