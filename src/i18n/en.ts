@@ -181,55 +181,55 @@ export const en = {
   presets: {
     modern: {
       name: 'Modern (default)',
-      desc: 'ELK orthogonal edges + clean white cards with cool-grey borders, Notion / Linear flavour',
+      desc: 'White cards · cool grey · ELK',
     },
     github: {
       name: 'GitHub',
-      desc: 'GitHub Primer greyscale + system fonts + square nodes, mimics GitHub’s look',
+      desc: 'Primer greyscale · square nodes',
     },
     classic: {
       name: 'Classic',
-      desc: 'Native Mermaid default theme, pixel-faithful: lilac nodes + buttery subgraphs',
+      desc: 'Native Mermaid default palette',
     },
     dark: {
       name: 'Dark',
-      desc: 'VS Code Dark+ greyscale, made for embedding into a dark interface',
+      desc: 'VS Code Dark+ greyscale',
     },
     sketch: {
       name: 'Sketch',
-      desc: 'rough.js hand-drawn strokes on warm paper with restrained handwriting fonts, Excalidraw style',
+      desc: 'rough.js ink on warm paper',
     },
     anime: {
       name: 'Anime',
-      desc: 'Rounded font + sakura pink + soft glow, a fresh Japanese animation feel',
+      desc: 'Sakura pink · soft glow · rounded',
     },
     cyberpunk: {
       name: 'Cyberpunk',
-      desc: 'Neon cyan/magenta glow + monospace + orthogonal edges, deep sci-fi mood',
+      desc: 'Neon cyan/magenta · mono · deep space',
     },
     'tokyo-night': {
       name: 'Tokyo Night',
-      desc: 'Deep indigo night theme with syntax-blue accents, a VS Code favourite',
+      desc: 'Deep indigo + syntax blue',
     },
     catppuccin: {
       name: 'Catppuccin',
-      desc: 'Mocha pastel dark theme, low-saturation cream and mauve, easy on the eyes',
+      desc: 'Mocha pastel dark · soft mauve',
     },
     nord: {
       name: 'Nord',
-      desc: 'Nordic minimal dark theme: cool blue-greys + glacier blue, restrained',
+      desc: 'Nordic blue-grey + glacier blue',
     },
     dracula: {
       name: 'Dracula',
-      desc: 'Classic purple dark theme: deep violet ground + neon violet accents',
+      desc: 'Deep purple + neon violet accents',
     },
     'solarized-light': {
       name: 'Solarized Light',
-      desc: 'Classic light palette: warm paper ground + muted blue accents',
+      desc: 'Warm paper + muted blue-grey',
     },
     whiteboard: {
       name: 'Whiteboard',
-      desc: 'Rough hand-drawn ink, white nodes, soft pastel groups and a subtle dotted canvas',
+      desc: 'Cool hand-drawn ink + dot grid',
     },
   },
   mobile: {

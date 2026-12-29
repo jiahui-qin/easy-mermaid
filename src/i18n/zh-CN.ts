@@ -176,55 +176,55 @@ export const zhCN: TranslationTree = {
   presets: {
     modern: {
       name: '现代（默认）',
-      desc: 'ELK 直角折线 + 冷灰描边的清爽白卡片，Notion / Linear 风格',
+      desc: '冷灰白卡片 · ELK 直角折线',
     },
     github: {
       name: 'GitHub',
-      desc: 'GitHub Primer 灰阶 + 系统字体 + 直角节点，复刻 GitHub 观感',
+      desc: 'Primer 灰阶 · 系统字体 · 直角节点',
     },
     classic: {
       name: '经典',
-      desc: 'Mermaid 原生默认主题保真：淡紫节点 + 淡黄子图 + trebuchet',
+      desc: 'Mermaid 原生默认色板',
     },
     dark: {
       name: '暗色',
-      desc: 'VS Code Dark+ 灰阶深色，适合暗色界面嵌入',
+      desc: 'VS Code Dark+ 灰阶，适配暗色界面',
     },
     sketch: {
       name: '手绘风',
-      desc: 'rough.js 真·手绘线条 + 暖纸棕墨 + 克制的系统手写体，Excalidraw 手绘风',
+      desc: 'rough.js 手绘 · 暖纸棕墨手写体',
     },
     anime: {
       name: '动漫风',
-      desc: '圆体字 + 樱花粉紫 + 柔光投影，清新柔和的日系动漫风格',
+      desc: '樱花粉 · 柔光 · 圆体，日系少女漫',
     },
     cyberpunk: {
       name: '赛博朋克',
-      desc: '霓虹青洋红辉光 + 等宽体 + 直角折线，深色赛博朋克科技感',
+      desc: '霓虹青/洋红 · 等宽体 · 深空底',
     },
     'tokyo-night': {
       name: 'Tokyo Night',
-      desc: '深蓝夜空暗色 + 语法蓝强调，VS Code 流行主题',
+      desc: '深靛夜色 · 语法蓝，Tokyo Night',
     },
     catppuccin: {
       name: 'Catppuccin',
-      desc: 'Mocha pastel 柔和暗色，低饱和奶油紫护眼耐看',
+      desc: 'Mocha 低饱和粉彩暗色',
     },
     nord: {
       name: 'Nord',
-      desc: '北欧极简暗色：冷蓝灰 + 冰川蓝强调，低饱和克制',
+      desc: '北欧冷蓝灰 · 冰川蓝强调',
     },
     dracula: {
       name: 'Dracula',
-      desc: '经典紫暗色：深紫底 + 霓虹紫强调，对比强烈',
+      desc: '深紫底 · 霓虹紫描边暗色',
     },
     'solarized-light': {
       name: 'Solarized Light',
-      desc: '经典浅色护眼色板：米黄纸底 + 蓝灰强调',
+      desc: '米黄纸底 · 蓝灰护眼色板',
     },
     whiteboard: {
       name: '手绘白板',
-      desc: '深灰手绘线条 + 白色节点 + 浅彩分组，配轻点阵画布',
+      desc: '冷白纸面 · 深灰墨迹 · 轻点阵',
     },
   },
 
