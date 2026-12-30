@@ -2,6 +2,7 @@ import type { UiConfig } from '../types';
 import { injectInit, mapRenderedLineToSource } from './injectInit';
 import { autoAlignSubgraphs } from './autoAlign';
 import { getPreset, presetSvgCss } from './presets';
+import { ensureHandFonts } from './handFonts';
 
 type MermaidApi = (typeof import('mermaid'))['default'];
 
@@ -62,6 +63,8 @@ async function renderOnce(code: string, cfg: UiConfig): Promise<RenderResult> {
   try {
     const mermaid = await getMermaid();
     if (cfg.renderer === 'elk') await ensureElk(mermaid);
+    // 手写体是自托管 webfont：先等字体就绪再渲染，避免首帧掉回系统字体
+    if (cfg.fontFamily.includes('BM ')) await ensureHandFonts();
 
     let processed = code;
     if (cfg.autoAlignSubgraphs) processed = autoAlignSubgraphs(processed);

@@ -2,6 +2,8 @@
  * SVG 字符串 → 不同格式下载
  */
 
+import { embedHandFonts } from './handFonts';
+
 export type ExportFormat = 'svg' | 'png' | 'jpg';
 
 export interface ExportOptions {
@@ -13,7 +15,7 @@ export interface ExportOptions {
 }
 
 export function exportSvg(svg: string, filename: string): void {
-  const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+  const blob = new Blob([embedHandFonts(svg)], { type: 'image/svg+xml;charset=utf-8' });
   downloadBlob(blob, filename);
 }
 
@@ -37,7 +39,7 @@ export async function exportRaster(
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
-  const svgBlob = new Blob([foreignObjectSvg(svg)], { type: 'image/svg+xml;charset=utf-8' });
+  const svgBlob = new Blob([foreignObjectSvg(embedHandFonts(svg))], { type: 'image/svg+xml;charset=utf-8' });
   const url = URL.createObjectURL(svgBlob);
   try {
     const img = await loadImage(url);

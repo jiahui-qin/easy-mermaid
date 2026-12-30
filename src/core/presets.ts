@@ -1,12 +1,20 @@
 import type { Preset, UiConfig } from '../types';
+import { SKETCH_HAND_FONT, WHITEBOARD_HAND_FONT } from './fontNames';
 
 /** 拉丁字形优先、中文回退到苹方/雅黑：避免英文与数字被中文字体的拉丁字形拖累 */
 export const FONT_STACK =
   '"Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif';
 export const MONO_STACK = '"SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace';
-/** 手写感优先用更克制的系统手写体（Segoe Print / Bradley Hand），Comic Sans 只做兜底 */
+/**
+ * 手绘风：自托管 Kalam（SIL OFL）保证跨平台同一笔触；
+ * 中文回退到楷体（KaiTi / STKaiti / Kaiti SC），避免退成板正的黑体。
+ */
 export const HAND_FONT_STACK =
-  '"Segoe Print", "Bradley Hand", "Marker Felt", "Caveat", "Comic Sans MS", cursive';
+  `"${SKETCH_HAND_FONT}", "Segoe Print", "Bradley Hand", "Marker Felt", "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "AR PL UKai CN", "Noto Serif CJK SC", cursive`;
+
+/** 手绘白板：自托管 Patrick Hand 做记号笔手写体，中文同样回退楷体 */
+export const WHITEBOARD_FONT_STACK =
+  `"${WHITEBOARD_HAND_FONT}", "Segoe Print", "Chalkboard SE", "Comic Sans MS", "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "AR PL UKai CN", "Noto Serif CJK SC", cursive`;
 /** GitHub 的系统字体栈（-apple-system 含连字符会被 mermaid 指令消毒吞掉，用 BlinkMacSystemFont 等价替代） */
 export const GITHUB_FONT_STACK =
   'BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif';
@@ -287,7 +295,7 @@ export const presets: Preset[] = [
       rankSpacing: 55,
       padding: 14,
       radius: 0,
-      fontSize: 16,
+      fontSize: 17,
       fontFamily: HAND_FONT_STACK,
       primaryColor: '#fef9ef',
       primaryBorderColor: '#b5854e',
@@ -691,8 +699,8 @@ export const presets: Preset[] = [
       radius: 0,
       backgroundPattern: 'dots',
       handDrawnStrokeWidth: 1.8,
-      fontSize: 16,
-      fontFamily: FONT_STACK,
+      fontSize: 17,
+      fontFamily: WHITEBOARD_FONT_STACK,
       primaryColor: '#ffffff',
       primaryBorderColor: '#1f2937',
       lineColor: '#1f2937',

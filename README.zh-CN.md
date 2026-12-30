@@ -384,6 +384,7 @@ npm run build
 - **[mermaid-live-editor](https://github.com/mermaid-js/mermaid-live-editor)**（6.8k ★，官方）—— "编辑-预览-分享链接"产品形态的鼻祖
 - **[mermaid-to-excalidraw](https://github.com/excalidraw/mermaid-to-excalidraw)**（904 ★）—— Mermaid → Excalidraw 转换
 - **[mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii)**（1.6k ★）—— 终端 ASCII 渲染
+- **[Kalam](https://fonts.google.com/specimen/Kalam)** 与 **[Patrick Hand](https://fonts.google.com/specimen/Patrick%20Hand)** —— 手绘风与手绘白板的自托管手写字体，SIL OFL 1.1（许可证见 `src/assets/fonts/`）
 
 感谢以上项目的作者们。
 

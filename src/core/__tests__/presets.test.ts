@@ -64,7 +64,7 @@ describe('presets 完整性', () => {
       theme: 'light',
       backgroundPattern: 'dots',
       handDrawnStrokeWidth: 1.8,
-      fontFamily: expect.stringContaining('Microsoft YaHei'),
+      fontFamily: expect.stringContaining('BM Whiteboard Hand'),
       extraThemeVariables: expect.objectContaining({ background: 'transparent' }),
     });
   });

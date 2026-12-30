@@ -384,6 +384,7 @@ Design ideas and palettes were inspired by these excellent projects (all MIT or 
 - **[mermaid-live-editor](https://github.com/mermaid-js/mermaid-live-editor)** (6.8k ★, official) — the origin of the "edit → preview → share link" product shape
 - **[mermaid-to-excalidraw](https://github.com/excalidraw/mermaid-to-excalidraw)** (904 ★) — Mermaid → Excalidraw conversion
 - **[mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii)** (1.6k ★) — terminal ASCII rendering
+- **[Kalam](https://fonts.google.com/specimen/Kalam)** and **[Patrick Hand](https://fonts.google.com/specimen/Patrick%20Hand)** — self-hosted handwriting fonts for the Sketch and Whiteboard presets, SIL Open Font License 1.1 (licenses in `src/assets/fonts/`)
 
 Thanks to all of them.
 
