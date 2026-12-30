@@ -19,9 +19,9 @@ function tutorialHref(locale: Locale): string {
   const inEnglishDir =
     typeof window !== 'undefined' && /(^|\/)en(\/|$)/.test(window.location.pathname);
   if (locale === 'en') {
-    return inEnglishDir ? 'tutorials/mermaid-syntax/' : 'en/tutorials/mermaid-syntax/';
+    return inEnglishDir ? 'tutorials/' : 'en/tutorials/';
   }
-  return inEnglishDir ? '../tutorials/mermaid-syntax/' : 'tutorials/mermaid-syntax/';
+  return inEnglishDir ? '../tutorials/' : 'tutorials/';
 }
 
 export default function TopBar({

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4f0" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0a09" />
+  <title>Mermaid Tutorials: Syntax, 13 Themes &amp; Export Guide | Easy Mermaid</title>
+  <meta name="description" content="Easy Mermaid tutorials: a syntax cheatsheet for 7 diagram types, all 13 theme presets rendered side by side, a PNG/SVG export guide and practical sequence, gantt and class diagram recipes." />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/en/tutorials/" />
+  <link rel="alternate" hreflang="en" href="https://mermaid.fatezero.tech/en/tutorials/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mermaid.fatezero.tech/tutorials/" />
+  <link rel="alternate" hreflang="x-default" href="https://mermaid.fatezero.tech/en/tutorials/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/en/tutorials/" />
+  <meta property="og:title" content="Mermaid Tutorial Hub · Easy Mermaid" />
+  <meta property="og:description" content="Syntax cheatsheet, 13 theme presets compared, export guide and diagram recipes — four guides to make Mermaid diagrams right and beautiful." />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image-en.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mermaid Tutorial Hub · Easy Mermaid" />
+  <meta name="twitter:description" content="Syntax cheatsheet, 13 themes compared, export guide and diagram recipes." />
+  <meta name="twitter:image" content="https://mermaid.fatezero.tech/og-image-en.png" />
+  <link rel="stylesheet" href="../../tutorials/assets/tutorial.css" />
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Mermaid Tutorial Hub",
+        "description": "Four practical Easy Mermaid tutorials: syntax cheatsheet, theme gallery, export guide and diagram recipes.",
+        "url": "https://mermaid.fatezero.tech/en/tutorials/",
+        "inLanguage": "en",
+        "hasPart": [
+          { "@type": "Article", "name": "Mermaid Syntax Cheatsheet", "url": "https://mermaid.fatezero.tech/en/tutorials/mermaid-syntax/" },
+          { "@type": "Article", "name": "Mermaid Themes: All 13 Presets", "url": "https://mermaid.fatezero.tech/en/tutorials/mermaid-themes/" },
+          { "@type": "Article", "name": "Exporting Mermaid to PNG / SVG", "url": "https://mermaid.fatezero.tech/en/tutorials/mermaid-export/" },
+          { "@type": "Article", "name": "Mermaid Sequence & Gantt Diagrams in Practice", "url": "https://mermaid.fatezero.tech/en/tutorials/mermaid-diagram-types/" }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Easy Mermaid", "item": "https://mermaid.fatezero.tech/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://mermaid.fatezero.tech/en/tutorials/" }
+        ]
+      }
+    ]
+  </script>
+</head>
+<body class="tutorial-hub">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="./" aria-current="page">Tutorials</a>
+        <a href="mermaid-syntax/">Syntax Cheatsheet</a>
+        <a href="mermaid-themes/">Theme Gallery</a>
+        <a href="mermaid-export/">Export Guide</a>
+        <a href="mermaid-diagram-types/">Diagram Guide</a>
+        <a href="../about/">About</a>
+      </nav>
+      <a class="nav-cta" href="../../">Open the app</a>
+    </div>
+  </header>
+
+  <main class="wrap hub">
+    <section class="hub-hero" aria-labelledby="hub-title">
+      <div class="hub-hero-copy">
+        <div class="hub-eyebrow">Easy Mermaid · Tutorial Hub</div>
+        <h1 id="hub-title">Make Mermaid diagrams<br />right — and beautiful.</h1>
+        <p class="lead">From the first line of syntax to the final export, four practical guides cover the diagrams you use most and the details that are easy to miss. Copy any snippet and finish everything in the browser.</p>
+        <div class="hub-actions">
+          <a class="btn primary" href="../../">Open Easy Mermaid <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="mermaid-syntax/">Start with the cheatsheet</a>
+        </div>
+      </div>
+      <div class="hero-board" aria-hidden="true">
+        <div class="board-kicker">From code to diagram</div>
+        <div class="board-step">
+          <span class="board-no">01</span>
+          <div><strong>Write Mermaid code</strong><small>flowchart · sequenceDiagram · gantt</small></div>
+        </div>
+        <div class="board-link"></div>
+        <div class="board-step is-accent">
+          <span class="board-no">02</span>
+          <div><strong>Pick a preset</strong><small>13 themes, instant preview</small><div class="board-swatches"><i style="background:#ffffff"></i><i style="background:#eef4ff"></i><i style="background:#0d0221"></i><i style="background:#f9e2af"></i></div></div>
+        </div>
+        <div class="board-link"></div>
+        <div class="board-step">
+          <span class="board-no">03</span>
+          <div><strong>Export or share</strong><small>PNG · JPG · SVG · URL hash</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="hub-courses">
+      <div class="hub-section-head">
+        <h2 id="hub-courses">Four practical guides</h2>
+        <p>Read in order, or jump straight to what you need.</p>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" href="mermaid-syntax/">
+          <div class="hub-card-top"><span class="hub-index">01 / SYNTAX</span><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" /></svg></span></div>
+          <h3>Mermaid syntax cheatsheet</h3>
+          <p>Core syntax for flowcharts, sequence, gantt, class, ER, pie and state diagrams — every minimal example ready to copy.</p>
+          <div class="hub-card-meta"><span class="hub-tag">Start here</span><span>7 diagram types</span><span class="hub-go">Read →</span></div>
+        </a>
+        <a class="hub-card" href="mermaid-themes/">
+          <div class="hub-card-top"><span class="hub-index">02 / THEMES</span><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" /></svg></span></div>
+          <h3>All 13 theme presets</h3>
+          <p>One diagram rendered in every preset, with one-click links, to help you pick the right mood for docs, slides or posts.</p>
+          <div class="hub-card-meta"><span class="hub-tag">Design</span><span>13 presets</span><span class="hub-go">Read →</span></div>
+        </a>
+        <a class="hub-card" href="mermaid-export/">
+          <div class="hub-card-top"><span class="hub-index">03 / EXPORT</span><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" /></svg></span></div>
+          <h3>Export PNG, JPG or SVG</h3>
+          <p>Why exported PNGs blur, how scale and background work, and what each platform expects when you embed a diagram.</p>
+          <div class="hub-card-meta"><span class="hub-tag">Output</span><span>PNG / SVG</span><span class="hub-go">Read →</span></div>
+        </a>
+        <a class="hub-card" href="mermaid-diagram-types/">
+          <div class="hub-card-top"><span class="hub-index">04 / DIAGRAMS</span><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h5m4 0h5M10 6v5m0 0h5m-5 0v7M5 18h5" /><circle cx="5" cy="6" r="1.5" /><circle cx="19" cy="6" r="1.5" /><circle cx="19" cy="11" r="1.5" /><circle cx="5" cy="18" r="1.5" /></svg></span></div>
+          <h3>Sequence, gantt &amp; class diagrams</h3>
+          <p>Practical patterns for one request, one schedule and one set of module relationships — with the pitfalls to avoid.</p>
+          <div class="hub-card-meta"><span class="hub-tag">Advanced</span><span>3 recipes</span><span class="hub-go">Read →</span></div>
+        </a>
+      </div>
+      <div class="hub-note"><span class="hub-note-dot"></span><span>Every code block copies in one click, and every illustration is rendered by the same Easy Mermaid presets — no placeholder drawings.</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../../">Easy Mermaid home</a>
+        <a href="mermaid-syntax/">Syntax Cheatsheet</a>
+        <a href="mermaid-themes/">Theme Gallery</a>
+        <a href="mermaid-export/">Export Guide</a>
+        <a href="mermaid-diagram-types/">Diagram Guide</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+        <a href="../../tutorials/">中文</a>
+      </div>
+      <div>© 2026 Easy Mermaid · Rendered in your browser, nothing leaves your device</div>
+    </div>
+  </footer>
+  <script src="../../tutorials/assets/tutorial.js"></script>
+</body>
+</html>

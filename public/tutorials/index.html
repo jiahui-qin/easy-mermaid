@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4f0" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0a09" />
+  <title>Mermaid 教程中心：语法速查、13 套主题与导出指南 | Easy Mermaid</title>
+  <meta name="description" content="Easy Mermaid 教程中心：7 种 Mermaid 图表语法速查、13 套预设实际效果对比、PNG/SVG 导出指南与时序图/甘特图/类图实战。每段代码可直接复制。" />
+  <link rel="canonical" href="https://mermaid.fatezero.tech/tutorials/" />
+  <link rel="alternate" hreflang="en" href="https://mermaid.fatezero.tech/en/tutorials/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mermaid.fatezero.tech/tutorials/" />
+  <link rel="alternate" hreflang="x-default" href="https://mermaid.fatezero.tech/en/tutorials/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Easy Mermaid" />
+  <meta property="og:url" content="https://mermaid.fatezero.tech/tutorials/" />
+  <meta property="og:title" content="Mermaid 教程中心 · Easy Mermaid" />
+  <meta property="og:description" content="语法速查、13 套主题对比、导出指南与图表实战，四篇教程帮你把 Mermaid 画得又对又好看。" />
+  <meta property="og:image" content="https://mermaid.fatezero.tech/og-image.png" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mermaid 教程中心 · Easy Mermaid" />
+  <meta name="twitter:description" content="语法速查、13 套主题对比、导出指南与图表实战。" />
+  <meta name="twitter:image" content="https://mermaid.fatezero.tech/og-image.png" />
+  <link rel="stylesheet" href="assets/tutorial.css" />
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Mermaid 教程中心",
+        "description": "Easy Mermaid 的四篇实战教程：语法速查、主题画廊、导出指南与图表专题。",
+        "url": "https://mermaid.fatezero.tech/tutorials/",
+        "inLanguage": "zh-CN",
+        "hasPart": [
+          { "@type": "Article", "name": "Mermaid 语法速查表", "url": "https://mermaid.fatezero.tech/tutorials/mermaid-syntax/" },
+          { "@type": "Article", "name": "Mermaid 主题大全", "url": "https://mermaid.fatezero.tech/tutorials/mermaid-themes/" },
+          { "@type": "Article", "name": "Mermaid 导出 PNG / SVG 完全指南", "url": "https://mermaid.fatezero.tech/tutorials/mermaid-export/" },
+          { "@type": "Article", "name": "Mermaid 时序图与甘特图实战教程", "url": "https://mermaid.fatezero.tech/tutorials/mermaid-diagram-types/" }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Easy Mermaid", "item": "https://mermaid.fatezero.tech/" },
+          { "@type": "ListItem", "position": 2, "name": "教程", "item": "https://mermaid.fatezero.tech/tutorials/" }
+        ]
+      }
+    ]
+  </script>
+</head>
+<body class="tutorial-hub">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Easy Mermaid</a>
+      <nav class="site-nav">
+        <a href="./" aria-current="page">教程首页</a>
+        <a href="mermaid-syntax/">语法速查</a>
+        <a href="mermaid-themes/">主题画廊</a>
+        <a href="mermaid-export/">导出指南</a>
+        <a href="mermaid-diagram-types/">图表专题</a>
+        <a href="../about/">关于</a>
+      </nav>
+      <a class="nav-cta" href="../">打开工具</a>
+    </div>
+  </header>
+
+  <main class="wrap hub">
+    <section class="hub-hero" aria-labelledby="hub-title">
+      <div class="hub-hero-copy">
+        <div class="hub-eyebrow">Easy Mermaid · 教程中心</div>
+        <h1 id="hub-title">把 Mermaid 画得<br />又对，又好看。</h1>
+        <p class="lead">从第一行语法到最终导出，四篇实战教程覆盖最常用的图表与最容易忽略的细节。每段代码都能直接复制，在浏览器里完成。</p>
+        <div class="hub-actions">
+          <a class="btn primary" href="../">打开 Easy Mermaid <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="mermaid-syntax/">从语法速查开始</a>
+        </div>
+      </div>
+      <div class="hero-board" aria-hidden="true">
+        <div class="board-kicker">从代码到成图</div>
+        <div class="board-step">
+          <span class="board-no">01</span>
+          <div><strong>写下 Mermaid 代码</strong><small>flowchart · sequenceDiagram · gantt</small></div>
+        </div>
+        <div class="board-link"></div>
+        <div class="board-step is-accent">
+          <span class="board-no">02</span>
+          <div><strong>选一套预设</strong><small>13 套主题，即时预览</small><div class="board-swatches"><i style="background:#ffffff"></i><i style="background:#eef4ff"></i><i style="background:#0d0221"></i><i style="background:#f9e2af"></i></div></div>
+        </div>
+        <div class="board-link"></div>
+        <div class="board-step">
+          <span class="board-no">03</span>
+          <div><strong>导出或分享链接</strong><small>PNG · JPG · SVG · URL hash</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="hub-courses">
+      <div class="hub-section-head">
+        <h2 id="hub-courses">四篇实战教程</h2>
+        <p>按顺序读，或直接跳到需要的那一篇。</p>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" href="mermaid-syntax/">
+          <div class="hub-card-top"><span class="hub-index">01 / SYNTAX</span><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" /></svg></span></div>
+          <h3>Mermaid 语法速查表</h3>
+          <p>流程图、时序图、甘特图、类图、ER 图、饼图、状态图的核心写法；每段最小示例都能直接复制。</p>
+          <div class="hub-card-meta"><span class="hub-tag">入门</span><span>7 种图表</span><span class="hub-go">阅读 →</span></div>
+        </a>
+        <a class="hub-card" href="mermaid-themes/">
+          <div class="hub-card-top"><span class="hub-index">02 / THEMES</span><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" /></svg></span></div>
+          <h3>13 套主题实际效果</h3>
+          <p>同一张图在 13 套预设下的真实观感，附一键加载链接，帮你为文档、PPT 或分享帖选对气质。</p>
+          <div class="hub-card-meta"><span class="hub-tag">设计</span><span>13 套预设</span><span class="hub-go">阅读 →</span></div>
+        </a>
+        <a class="hub-card" href="mermaid-export/">
+          <div class="hub-card-top"><span class="hub-index">03 / EXPORT</span><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" /></svg></span></div>
+          <h3>导出 PNG / JPG / SVG</h3>
+          <p>为什么导出的 PNG 会糊？SVG 还是 PNG？倍率、背景与各平台的注意事项一次讲清。</p>
+          <div class="hub-card-meta"><span class="hub-tag">输出</span><span>PNG / SVG</span><span class="hub-go">阅读 →</span></div>
+        </a>
+        <a class="hub-card" href="mermaid-diagram-types/">
+          <div class="hub-card-top"><span class="hub-index">04 / DIAGRAMS</span><span class="hub-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h5m4 0h5M10 6v5m0 0h5m-5 0v7M5 18h5m9 0h0" /><circle cx="5" cy="6" r="1.5" /><circle cx="19" cy="6" r="1.5" /><circle cx="19" cy="11" r="1.5" /><circle cx="5" cy="18" r="1.5" /></svg></span></div>
+          <h3>时序图、甘特图与类图</h3>
+          <p>把一次请求、一份排期、一组模块关系画清楚：三类最常用图表的实战写法与避坑。</p>
+          <div class="hub-card-meta"><span class="hub-tag">进阶</span><span>3 类实战</span><span class="hub-go">阅读 →</span></div>
+        </a>
+      </div>
+      <div class="hub-note"><span class="hub-note-dot"></span><span>每篇教程里的代码块都可一键复制；示意图由同一套 Easy Mermaid 预设实际渲染，没有手绘占位图。</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="../">Easy Mermaid 首页</a>
+        <a href="mermaid-syntax/">语法速查</a>
+        <a href="mermaid-themes/">主题画廊</a>
+        <a href="mermaid-export/">导出指南</a>
+        <a href="mermaid-diagram-types/">图表专题</a>
+        <a href="../about/">关于</a>
+        <a href="../privacy/">隐私政策</a>
+        <a href="mailto:me@fatezero.tech">me@fatezero.tech</a>
+        <a href="../en/tutorials/">English</a>
+      </div>
+      <div>© 2026 Easy Mermaid · 纯浏览器渲染，数据不出本地</div>
+    </div>
+  </footer>
+  <script src="assets/tutorial.js"></script>
+</body>
+</html>
